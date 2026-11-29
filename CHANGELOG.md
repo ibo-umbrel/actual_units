@@ -1,0 +1,33 @@
+# Changelog
+
+All notable changes to this project are documented here. Format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
+
+## [0.3.0] - 2026-11-29
+
+### Fixed
+- YouTube quality labels were mapped one tier too high (`medium` was treated as 480p, `large`/480p
+  was ignored), so the extension often picked a lower quality than intended.
+- When every available quality was above the target, an unavailable quality could be requested;
+  the lowest available one is now used.
+- Re-injecting the YouTube bridge no longer stacks duplicate message listeners.
+- Options page saved only the max resolution; min/max are now validated and kept in order.
+
+### Changed
+- Display limit uses the 16:9 fit of the screen, so portrait, narrow and ultrawide screens get a
+  sensible tier.
+- Quality is only re-applied when it actually differs from the current one, and quality passes
+  are serialized — no more full-page `MutationObserver` firing on every DOM change.
+- Reacts to device-pixel-ratio changes (moving between monitors).
+- Settings are cached and updated live via `storage.onChanged` instead of read on every pass.
+- Popup shows what was applied on the current tab; options page exposes all settings, plus
+  4320p (8K) and 144p tiers.
+- Console logging is silent by default (enable "Debug logging" in settings).
+- Removed the unused `tabs` permission.
+- Project reorganized: one shared module set bundled with esbuild, dead duplicate modules removed,
+  version taken from `package.json`, unit tests, CI and automated GitHub releases.
+- Licensed under MIT.
+
+## [0.2.2]
+
+- Previous store release.

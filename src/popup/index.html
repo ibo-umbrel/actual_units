@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Actual Units</title>
+    <link rel="stylesheet" href="../ui.css" />
+    <style>body { width: 320px; }</style>
+  </head>
+  <body>
+    <main>
+      <section class="card">
+        <h1>Actual Units</h1>
+        <p class="muted">Picks the highest video quality your screen can actually show.</p>
+      </section>
+
+      <section class="card">
+        <label class="row">
+          <span>Enabled</span>
+          <input id="enabled" type="checkbox" />
+        </label>
+        <p id="tabStatus" class="muted">Checking this tab…</p>
+      </section>
+
+      <section class="card">
+        <button id="applyNow" type="button">Apply now</button>
+        <button id="openOptions" type="button" class="secondary">Settings</button>
+      </section>
+
+      <section class="card">
+        <button id="donate" type="button" class="secondary">☕ Buy me a coffee</button>
+      </section>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>
