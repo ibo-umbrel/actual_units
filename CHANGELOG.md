@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.3.1] - 2026-11-30
+
+### Changed
+- Donate link (install tab, popup button, README) now points to Patreon instead of Buy Me a Coffee.
+
+### Added
+- README section with the Chrome Web Store privacy answers.
+
 ## [0.3.0] - 2026-11-29
 
 ### Fixed

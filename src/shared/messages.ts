@@ -1,6 +1,6 @@
 import type { QualityTier } from "./tiers.ts";
 
-export const DONATE_URL = "https://buymeacoffee.com/ibo_umbrel";
+export const DONATE_URL = "https://www.patreon.com/c/IBO_Umbrel";
 
 /** Extension runtime messages (popup → content script). */
 export const MSG_APPLY_NOW = "SVRM_APPLY_NOW";

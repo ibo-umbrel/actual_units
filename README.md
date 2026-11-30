@@ -61,9 +61,44 @@ scripts/        build & packaging
 2. Commit, then tag and push: `git tag v0.3.0 && git push --follow-tags`.
 3. The *Release* workflow builds, tests and publishes a GitHub release with the zip attached.
 
+## Chrome Web Store privacy answers
+
+Texts for the *Privacy practices* tab of the developer dashboard.
+
+**Single purpose**
+
+Actual Units automatically sets online video to the highest quality your screen can actually
+display. It reads your screen resolution and pixel density, compares them with the quality levels
+the video offers, and picks the best match. That way you don't waste bandwidth on resolutions your
+display can't show, and you don't get stuck on low quality either. On YouTube it applies the
+quality automatically. On other sites it only shows the recommended quality in the popup.
+
+**Storage justification**
+
+The `storage` permission (chrome.storage.sync) saves the user's settings: whether the extension is
+on, whether it's on for YouTube, whether it's on for other sites, the minimum and maximum quality,
+and debug logging. Syncing keeps these settings the same on all of the user's devices. Nothing else
+is stored. No browsing history, video data or personal information is saved.
+
+**Host permission justification**
+
+The content script runs on all sites because videos can be embedded on any page. On each page it
+finds the main `<video>` element and recalculates the right quality when the video loads, the
+window is resized, fullscreen is toggled or the window moves to another display. On YouTube it
+injects a small script that ships with the extension (`inpage/youtube-bridge.js`) to read the
+available quality levels and set the chosen one through the player's own API. On other sites it
+only reads the video's dimensions to show a recommendation in the popup. The extension doesn't
+read, collect or send page content. It makes no network requests and sends nothing to any server.
+
+**Remote code**
+
+No, I am not using remote code. All JavaScript is bundled in the package, including the YouTube
+bridge, which is loaded from the extension's own files through `web_accessible_resources`. The
+code has no `eval`, no `new Function`, no remote `<script>` tags and no `fetch` calls.
+
 ## Support
 
-If this saves you bandwidth, you can [buy me a coffee](https://buymeacoffee.com/ibo_umbrel).
+If this saves you bandwidth, you can [support me on Patreon](https://www.patreon.com/c/IBO_Umbrel).
 
 ## License
 
