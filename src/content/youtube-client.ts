@@ -1,3 +1,4 @@
+import { ext } from "../shared/browser-api.ts";
 import {
   BRIDGE_REQ_SOURCE,
   BRIDGE_RES_SOURCE,
@@ -26,7 +27,7 @@ function injectBridge(force = false): void {
 
   const script = document.createElement("script");
   script.id = BRIDGE_SCRIPT_ID;
-  script.src = chrome.runtime.getURL("inpage/youtube-bridge.js");
+  script.src = ext.runtime.getURL("inpage/youtube-bridge.js");
   script.async = false;
   script.onerror = () => log("warn", "youtube bridge failed to load");
   (document.head ?? document.documentElement).appendChild(script);

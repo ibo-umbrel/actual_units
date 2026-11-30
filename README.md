@@ -1,6 +1,6 @@
 # Actual Units – Smart Video Resolution
 
-A Chromium (Manifest V3) browser extension that automatically picks the highest video quality
+A Manifest V3 browser extension for Chromium browsers and Firefox that automatically picks the highest video quality
 your screen can **actually** show — no more 4K streams on a 1080p monitor, and no more 480p on a 4K one.
 
 | Video | Screen | Picked |
@@ -26,20 +26,27 @@ touches the player when the quality actually needs to change.
 
 ## Install
 
-- **From a release:** download `actual-units-vX.Y.Z.zip` from
+- **Chrome / Edge / other Chromium:** download `actual-units-vX.Y.Z-chrome.zip` from
   [Releases](https://github.com/IBO-Umbrel/actual_units/releases), unzip it, open
   `chrome://extensions`, enable *Developer mode* and click *Load unpacked* on the unzipped folder.
-- **From source:** see below, then load `dist/`.
+- **Firefox (140+):** download `actual-units-vX.Y.Z-firefox.zip`, open `about:debugging#/runtime/this-firefox`,
+  click *Load Temporary Add-on…* and pick the zip (or its `manifest.json`). Temporary add-ons are
+  removed when Firefox restarts; a permanent install needs the signed build from addons.mozilla.org.
+  If videos aren't detected, allow the add-on access to all sites under *Permissions* in `about:addons`.
+- **From source:** see below, then load `dist/chrome/` or `dist/firefox/`.
 
 ## Development
 
-Requires Node.js ≥ 22.18 and pnpm.
+Requires Node.js ≥ 22.18 and pnpm. Everything is TypeScript, including the build scripts, which
+Node runs directly.
 
 ```sh
 pnpm install
-pnpm dev        # rebuild on change into dist/
-pnpm check      # typecheck + tests + production build
-pnpm package    # build and zip into release/
+pnpm dev            # rebuild Chrome build on change into dist/chrome/
+pnpm dev:firefox    # same for Firefox into dist/firefox/
+pnpm build          # production build of both browsers
+pnpm check          # typecheck + tests + production build
+pnpm package        # build and zip each browser into release/
 ```
 
 ```
@@ -50,16 +57,19 @@ src/
   popup/        toolbar popup
   options/      settings page
   shared/       tiers & decision logic, settings, message constants
-  manifest.json version is filled in from package.json at build time
+  manifest.json Chromium manifest; version is filled in from package.json at build time
 tests/          unit tests (node:test)
-scripts/        build & packaging
+scripts/        build & packaging; targets.ts derives the Firefox manifest from the Chromium one
 ```
 
 ## Releasing
 
 1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry.
 2. Commit, then tag and push: `git tag v0.3.0 && git push --follow-tags`.
-3. The *Release* workflow builds, tests and publishes a GitHub release with the zip attached.
+3. The *Release* workflow builds, tests and publishes a GitHub release with the Chrome and Firefox
+   zips attached.
+4. Upload `release/actual-units-vX.Y.Z-firefox.zip` to addons.mozilla.org. Keep the add-on ID in
+   `scripts/targets.ts` unchanged, or AMO treats it as a different add-on.
 
 ## Chrome Web Store privacy answers
 

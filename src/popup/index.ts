@@ -1,3 +1,4 @@
+import { ext } from "../shared/browser-api.ts";
 import { DONATE_URL, MSG_APPLY_NOW, MSG_STATUS, type PageStatus } from "../shared/messages.ts";
 import { loadSettings, saveSettings } from "../shared/settings.ts";
 
@@ -22,10 +23,10 @@ function describe(status: PageStatus | undefined): string {
 }
 
 async function sendToActiveTab(type: string): Promise<{ ok?: boolean; status?: PageStatus } | null> {
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  const [tab] = await ext.tabs.query({ active: true, currentWindow: true });
   if (tab?.id === undefined) return null;
   try {
-    return await chrome.tabs.sendMessage(tab.id, { type });
+    return await ext.tabs.sendMessage(tab.id, { type });
   } catch {
     return null; // restricted page or content script not loaded
   }
@@ -56,8 +57,8 @@ async function init(): Promise<void> {
     }
   });
 
-  $("openOptions").addEventListener("click", () => void chrome.runtime.openOptionsPage());
-  $("donate").addEventListener("click", () => void chrome.tabs.create({ url: DONATE_URL }));
+  $("openOptions").addEventListener("click", () => void ext.runtime.openOptionsPage());
+  $("donate").addEventListener("click", () => void ext.tabs.create({ url: DONATE_URL }));
 }
 
 void init();

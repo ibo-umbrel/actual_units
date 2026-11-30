@@ -1,3 +1,4 @@
+import { ext } from "../shared/browser-api.ts";
 import { MSG_APPLY_NOW, MSG_STATUS, type PageStatus } from "../shared/messages.ts";
 import { DEFAULT_SETTINGS, loadSettings, normalizeSettings, SETTINGS_KEY, type ExtensionSettings } from "../shared/settings.ts";
 import { clampTier, decideTier, usefulDisplayHeight, type ScreenInfo } from "../shared/tiers.ts";
@@ -109,14 +110,14 @@ async function boot(): Promise<void> {
   }
   setDebug(settings.debug);
 
-  chrome.storage.onChanged.addListener((changes, area) => {
+  ext.storage.onChanged.addListener((changes, area) => {
     if (area !== "sync" || !changes[SETTINGS_KEY]) return;
     settings = normalizeSettings(changes[SETTINGS_KEY].newValue);
     setDebug(settings.debug);
     schedulePass();
   });
 
-  chrome.runtime.onMessage.addListener((message: { type?: string }, _sender, sendResponse) => {
+  ext.runtime.onMessage.addListener((message: { type?: string }, _sender, sendResponse) => {
     if (message?.type === MSG_APPLY_NOW) {
       void runPass().then(() => sendResponse({ ok: true, status }));
       return true;

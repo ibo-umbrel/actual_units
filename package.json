@@ -1,20 +1,24 @@
 {
   "name": "actual-units",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Browser extension that automatically picks the highest video quality your screen can actually show — YouTube first, any HTML5 video second.",
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "dev": "node scripts/build.mjs --watch",
+    "build": "node scripts/build.ts",
+    "build:chrome": "node scripts/build.ts --target chrome",
+    "build:firefox": "node scripts/build.ts --target firefox",
+    "dev": "node scripts/build.ts --watch",
+    "dev:firefox": "node scripts/build.ts --watch --target firefox",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/**/*.test.ts\"",
-    "package": "node scripts/build.mjs && node scripts/package.mjs",
+    "package": "node scripts/build.ts && node scripts/package.ts",
     "check": "pnpm typecheck && pnpm test && pnpm build"
   },
   "keywords": [
     "browser-extension",
     "chrome-extension",
+    "firefox-addon",
     "youtube",
     "video-quality",
     "resolution"

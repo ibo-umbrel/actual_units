@@ -3,6 +3,19 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.4.0] - 2026-11-30
+
+### Added
+- Firefox build (Firefox 140+): `pnpm build` now writes `dist/chrome/` and `dist/firefox/`, and
+  `pnpm package` produces one zip per browser. The Firefox manifest is derived from the Chromium
+  one (event-page background, `options_ui`, gecko ID, `data_collection_permissions`).
+- Extension APIs go through a small shim that uses Firefox's promise-based `browser` namespace
+  when available.
+
+### Changed
+- Build and packaging scripts are TypeScript (`scripts/*.ts`, run directly by Node) and are type
+  checked with the rest of the project.
+
 ## [0.3.1] - 2026-11-30
 
 ### Changed

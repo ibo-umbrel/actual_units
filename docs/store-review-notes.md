@@ -5,7 +5,7 @@ display resolution, device pixel ratio and the stream tiers the video offers.
 
 ## How to test
 
-1. Install the unpacked extension from `dist/` (or the zip from the GitHub release).
+1. Install the unpacked extension from `dist/chrome/` or `dist/firefox/` (or the matching zip from the GitHub release).
 2. Open a YouTube watch page, e.g. https://www.youtube.com/watch?v=rwORRuGwUrM
 3. Start playback and open the extension popup.
 4. Verify:

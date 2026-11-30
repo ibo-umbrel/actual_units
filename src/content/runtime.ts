@@ -1,3 +1,5 @@
+import { ext } from "../shared/browser-api.ts";
+
 let alive = true;
 let debug = false;
 
@@ -9,7 +11,7 @@ export function setDebug(value: boolean): void {
 export function runtimeAlive(): boolean {
   if (!alive) return false;
   try {
-    alive = Boolean(chrome.runtime?.id);
+    alive = Boolean(ext.runtime?.id);
   } catch {
     alive = false;
   }

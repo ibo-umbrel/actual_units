@@ -1,3 +1,4 @@
+import { ext } from "./browser-api.ts";
 import { isQualityTier, type QualityTier } from "./tiers.ts";
 
 export interface ExtensionSettings {
@@ -45,12 +46,12 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
 }
 
 export async function loadSettings(): Promise<ExtensionSettings> {
-  const result = await chrome.storage.sync.get(SETTINGS_KEY);
+  const result = await ext.storage.sync.get(SETTINGS_KEY);
   return normalizeSettings(result[SETTINGS_KEY]);
 }
 
 export async function saveSettings(patch: Partial<ExtensionSettings>): Promise<ExtensionSettings> {
   const next = normalizeSettings({ ...(await loadSettings()), ...patch });
-  await chrome.storage.sync.set({ [SETTINGS_KEY]: next });
+  await ext.storage.sync.set({ [SETTINGS_KEY]: next });
   return next;
 }
