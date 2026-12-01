@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.4.2] - 2026-12-01
+
+### Added
+- Releases are published to Microsoft Edge Add-ons automatically: the *Release* workflow uploads
+  the Chromium zip and submits it for certification through the Edge Add-ons API
+  (`scripts/publish-edge.ts`, `pnpm publish:edge`). Skipped when the `EDGE_*` secrets are not set.
+
 ## [0.4.1] - 2026-12-01
 
 ### Changed

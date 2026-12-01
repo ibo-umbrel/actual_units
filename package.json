@@ -1,6 +1,6 @@
 {
   "name": "actual-units",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Browser extension that automatically picks the highest video quality your screen can actually show — YouTube first, any HTML5 video second.",
   "private": true,
   "type": "module",
