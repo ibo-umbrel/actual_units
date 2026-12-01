@@ -48,6 +48,7 @@ pnpm build          # production build of both browsers
 pnpm check          # typecheck + tests + production build
 pnpm package        # build and zip each browser into release/
 pnpm icons          # regenerate src/icons/*.png from scripts/icons.ts
+pnpm publish:edge   # upload release/…-chrome.zip to Edge Add-ons and submit it (needs EDGE_* env vars)
 ```
 
 ```
@@ -68,7 +69,23 @@ scripts/        build & packaging; targets.ts derives the Firefox manifest from 
 1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry.
 2. Commit, then tag and push: `git tag v0.3.0 && git push --follow-tags`.
 3. The *Release* workflow builds, tests and publishes a GitHub release with the Chrome and Firefox
-   zips attached.
+   zips attached, then uploads the Chrome zip to Microsoft Edge Add-ons and submits it for
+   certification (skipped when the Edge secrets are not set).
+
+### Microsoft Edge Add-ons setup (once)
+
+The API can only update an existing listing, so the first version has to be published by hand in
+Partner Center.
+
+1. In Partner Center open Microsoft Edge → **Publish API**, turn on the new experience if asked,
+   and select **Create API credentials**. Copy the **Client ID** and the **API key** (it has an
+   expiry date: create a new one and update the secret before it runs out).
+2. Copy the extension's **Product ID** from Microsoft Edge → Overview → the extension → Extension
+   identity.
+3. In the GitHub repository, add them under Settings → Secrets and variables → Actions as
+   `EDGE_CLIENT_ID`, `EDGE_API_KEY` and `EDGE_PRODUCT_ID`.
+
+The certification notes sent to Microsoft are the release's `CHANGELOG.md` section.
 4. Upload `release/actual-units-vX.Y.Z-firefox.zip` to addons.mozilla.org. Keep the add-on ID in
    `scripts/targets.ts` unchanged, or AMO treats it as a different add-on.
 

@@ -10,6 +10,9 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    env:
+      # Step-level `if` cannot read secrets, so expose only whether the Edge credentials exist.
+      HAS_EDGE_CREDENTIALS: ${{ secrets.EDGE_API_KEY != '' && secrets.EDGE_CLIENT_ID != '' && secrets.EDGE_PRODUCT_ID != '' }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -49,3 +52,15 @@ jobs:
             --title "Actual Units $GITHUB_REF_NAME" \
             --notes-file notes.md \
             --verify-tag
+
+      - name: Publish to Microsoft Edge Add-ons
+        if: env.HAS_EDGE_CREDENTIALS == 'true'
+        env:
+          EDGE_CLIENT_ID: ${{ secrets.EDGE_CLIENT_ID }}
+          EDGE_API_KEY: ${{ secrets.EDGE_API_KEY }}
+          EDGE_PRODUCT_ID: ${{ secrets.EDGE_PRODUCT_ID }}
+        run: node scripts/publish-edge.ts --notes-file notes.md
+
+      - name: Skip Microsoft Edge Add-ons
+        if: env.HAS_EDGE_CREDENTIALS != 'true'
+        run: echo "::notice::Edge Add-ons secrets are not set, so this release was not published to Edge."
