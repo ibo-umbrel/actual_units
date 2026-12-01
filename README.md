@@ -47,6 +47,7 @@ pnpm dev:firefox    # same for Firefox into dist/firefox/
 pnpm build          # production build of both browsers
 pnpm check          # typecheck + tests + production build
 pnpm package        # build and zip each browser into release/
+pnpm icons          # regenerate src/icons/*.png from scripts/icons.ts
 ```
 
 ```

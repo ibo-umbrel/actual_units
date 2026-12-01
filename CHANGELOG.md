@@ -3,6 +3,12 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.4.1] - 2026-12-01
+
+### Changed
+- New extension icon: a blue tile with "fit to screen" corner brackets around a play button,
+  drawn by `scripts/icons.ts` (`pnpm icons`) with no image dependencies.
+
 ## [0.4.0] - 2026-11-30
 
 ### Added
