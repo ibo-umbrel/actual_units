@@ -3,6 +3,20 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [0.5.0] - 2026-12-05
+
+### Added
+- Patreon support. Patreon's player has no quality API, so on `patreon.com` a page-context script
+  (`inpage/hls-filter.js`, run at `document_start`) removes renditions taller than your screen can
+  show from the video's HLS master playlist before the player sees it. Cap changes, including
+  *Apply now*, reach a video that is already playing (by finding the page's hls.js instance).
+  New setting "Control Patreon quality".
+- Quality control for YouTube players embedded in other sites, such as Patreon posts: the content
+  script now also runs inside `youtube.com/embed/*` and `youtube-nocookie.com/embed/*` frames.
+
+### Changed
+- New description: the extension is a fix for "Auto" quality dropping videos to low resolution.
+
 ## [0.4.2] - 2026-12-01
 
 ### Added

@@ -4,6 +4,7 @@ import { isQualityTier, type QualityTier } from "./tiers.ts";
 export interface ExtensionSettings {
   enabled: boolean;
   youtubeEnabled: boolean;
+  patreonEnabled: boolean;
   universalEnabled: boolean;
   minResolution: QualityTier;
   maxResolution: QualityTier;
@@ -15,6 +16,7 @@ export const SETTINGS_KEY = "settings";
 export const DEFAULT_SETTINGS: Readonly<ExtensionSettings> = {
   enabled: true,
   youtubeEnabled: true,
+  patreonEnabled: true,
   universalEnabled: true,
   minResolution: 240,
   maxResolution: 2160,
@@ -24,7 +26,7 @@ export const DEFAULT_SETTINGS: Readonly<ExtensionSettings> = {
 /** Merge stored data with defaults, dropping invalid values. */
 export function normalizeSettings(raw: unknown): ExtensionSettings {
   const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const bool = (key: "enabled" | "youtubeEnabled" | "universalEnabled" | "debug") =>
+  const bool = (key: "enabled" | "youtubeEnabled" | "patreonEnabled" | "universalEnabled" | "debug") =>
     typeof input[key] === "boolean" ? (input[key] as boolean) : DEFAULT_SETTINGS[key];
   const tier = (key: "minResolution" | "maxResolution") => {
     const value = Number(input[key]);
@@ -38,6 +40,7 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
   return {
     enabled: bool("enabled"),
     youtubeEnabled: bool("youtubeEnabled"),
+    patreonEnabled: bool("patreonEnabled"),
     universalEnabled: bool("universalEnabled"),
     debug: bool("debug"),
     minResolution,

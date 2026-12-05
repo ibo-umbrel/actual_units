@@ -15,6 +15,8 @@ function describe(status: PageStatus | undefined): string {
       return "Extension is disabled.";
     case "youtube":
       return `YouTube: set to ${status.appliedTier}p (your screen fits up to ${status.displayTier}p).`;
+    case "patreon":
+      return `Patreon: streams capped at ${status.appliedTier}p (your screen fits up to ${status.displayTier}p).`;
     case "universal":
       return `Video detected${status.sourceHeight ? ` (${status.sourceHeight}p source)` : ""}. Sensible target: ${status.displayTier}p — this site has no quality API to control.`;
     default:

@@ -6,13 +6,14 @@ import {
   type BridgeState,
 } from "../shared/messages.ts";
 import type { QualityTier } from "../shared/tiers.ts";
+import { isYoutubePlayerUrl } from "../shared/youtube-url.ts";
 import { log, runtimeAlive } from "./runtime.ts";
 
 const BRIDGE_SCRIPT_ID = "svrm-youtube-bridge";
 const BRIDGE_TIMEOUT_MS = 1000;
 
-export function isYoutubeWatchPage(url = window.location): boolean {
-  return /(^|\.)youtube\.com$/.test(url.hostname) && url.pathname === "/watch";
+export function isYoutubePlayerPage(url = window.location): boolean {
+  return isYoutubePlayerUrl(url);
 }
 
 export function hasYoutubePlayer(): boolean {

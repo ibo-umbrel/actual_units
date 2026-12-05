@@ -10,6 +10,9 @@ export const MSG_STATUS = "SVRM_STATUS";
 export const BRIDGE_REQ_SOURCE = "svrm-content";
 export const BRIDGE_RES_SOURCE = "svrm-bridge";
 
+/** window.postMessage channel from the content script to the page-context HLS filter. */
+export const HLS_CAP_SOURCE = "svrm-hls-cap";
+
 export type BridgeRequestType = "GET_STATE" | "APPLY_TIER";
 
 export interface BridgeState {
@@ -19,7 +22,7 @@ export interface BridgeState {
 }
 
 export interface PageStatus {
-  mode: "youtube" | "universal" | "disabled" | "idle";
+  mode: "youtube" | "patreon" | "universal" | "disabled" | "idle";
   displayTier: QualityTier | null;
   appliedTier: QualityTier | null;
   sourceHeight: number | null;

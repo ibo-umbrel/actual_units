@@ -4,7 +4,7 @@ import { QUALITY_TIERS } from "../shared/tiers.ts";
 const form = document.getElementById("form") as HTMLFormElement;
 const status = document.getElementById("status") as HTMLElement;
 
-const checkboxes = ["enabled", "youtubeEnabled", "universalEnabled", "debug"] as const;
+const checkboxes = ["enabled", "youtubeEnabled", "patreonEnabled", "universalEnabled", "debug"] as const;
 const selects = ["minResolution", "maxResolution"] as const;
 
 const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as T;

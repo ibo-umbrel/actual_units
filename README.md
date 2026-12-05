@@ -1,7 +1,9 @@
 # Actual Units – Smart Video Resolution
 
-A Manifest V3 browser extension for Chromium browsers and Firefox that automatically picks the highest video quality
-your screen can **actually** show — no more 4K streams on a 1080p monitor, and no more 480p on a 4K one.
+**Stop "Auto" quality from dropping your videos to low resolution.** Actual Units is a Manifest V3
+browser extension for Chromium browsers and Firefox that sets video quality for you: the highest
+resolution your screen can **actually** show — no more 360p blur on a 4K monitor, and no more 4K
+streams wasted on a 1080p one.
 
 | Video | Screen | Picked |
 | --- | --- | --- |
@@ -10,8 +12,14 @@ your screen can **actually** show — no more 4K streams on a 1080p monitor, and
 | 4K | 4K (or 1440p @ 150% scaling) | 2160p |
 | 1080p | 4K | 1080p |
 
-YouTube is fully supported. On other sites the extension detects the video and shows the sensible
-target in the popup, but most generic HTML5 players expose no quality API to control.
+## Supported sites
+
+| Site | What it does |
+| --- | --- |
+| **YouTube** | Sets the player's quality to the best your screen can show and keeps it there. Works on watch pages and on YouTube videos embedded in other sites. |
+| **Patreon** | Patreon's player has no quality menu, so the extension limits its HLS stream to the renditions your screen can show. Changing the limit (or pressing *Apply now*) takes effect on the video that is already playing. |
+| **Crunchyroll** | On the way. |
+| **Other sites** | The extension detects the video and shows the sensible target in the popup, but generic HTML5 players expose no quality API to control. |
 
 ## How it decides
 
@@ -20,6 +28,9 @@ target in the popup, but most generic HTML5 players expose no quality API to con
 2. **Your limits** — kept between the minimum and maximum set in Settings.
 3. **Source limit** — never above what the video offers.
 4. **Availability** — the best quality the player offers at or below the target.
+
+On YouTube that quality is set through the player. On Patreon it becomes the ceiling for the
+stream's adaptive switching.
 
 It re-checks on navigation, resize, fullscreen, monitor/DPR changes and new videos, and only
 touches the player when the quality actually needs to change.
@@ -54,11 +65,11 @@ pnpm publish:edge   # upload release/…-chrome.zip to Edge Add-ons and submit i
 ```
 src/
   background/   service worker (install handler)
-  content/      content script: decision loop, YouTube bridge client
-  inpage/       script injected into YouTube's page to reach the player API
+  content/      content script: decision loop, YouTube bridge client, Patreon cap sender
+  inpage/       page-context scripts: YouTube player bridge, Patreon HLS playlist filter
   popup/        toolbar popup
   options/      settings page
-  shared/       tiers & decision logic, settings, message constants
+  shared/       tiers & decision logic, HLS playlist filtering, settings, message constants
   manifest.json Chromium manifest; version is filled in from package.json at build time
 tests/          unit tests (node:test)
 scripts/        build & packaging; targets.ts derives the Firefox manifest from the Chromium one
@@ -67,7 +78,7 @@ scripts/        build & packaging; targets.ts derives the Firefox manifest from 
 ## Releasing
 
 1. Bump `version` in `package.json` and add a `CHANGELOG.md` entry.
-2. Commit, then tag and push: `git tag v0.3.0 && git push --follow-tags`.
+2. Commit, then tag and push: `git tag v0.5.0 && git push --follow-tags`.
 3. The *Release* workflow builds, tests and publishes a GitHub release with the Chrome and Firefox
    zips attached, then uploads the Chrome zip to Microsoft Edge Add-ons and submits it for
    certification (skipped when the Edge secrets are not set).
@@ -99,12 +110,13 @@ Actual Units automatically sets online video to the highest quality your screen 
 display. It reads your screen resolution and pixel density, compares them with the quality levels
 the video offers, and picks the best match. That way you don't waste bandwidth on resolutions your
 display can't show, and you don't get stuck on low quality either. On YouTube it applies the
-quality automatically. On other sites it only shows the recommended quality in the popup.
+quality automatically. On Patreon it limits the video stream to the renditions the screen can show.
+On other sites it only shows the recommended quality in the popup.
 
 **Storage justification**
 
 The `storage` permission (chrome.storage.sync) saves the user's settings: whether the extension is
-on, whether it's on for YouTube, whether it's on for other sites, the minimum and maximum quality,
+on, whether it's on for YouTube, for Patreon and for other sites, the minimum and maximum quality,
 and debug logging. Syncing keeps these settings the same on all of the user's devices. Nothing else
 is stored. No browsing history, video data or personal information is saved.
 
@@ -114,15 +126,21 @@ The content script runs on all sites because videos can be embedded on any page.
 finds the main `<video>` element and recalculates the right quality when the video loads, the
 window is resized, fullscreen is toggled or the window moves to another display. On YouTube it
 injects a small script that ships with the extension (`inpage/youtube-bridge.js`) to read the
-available quality levels and set the chosen one through the player's own API. On other sites it
-only reads the video's dimensions to show a recommendation in the popup. The extension doesn't
-read, collect or send page content. It makes no network requests and sends nothing to any server.
+available quality levels and set the chosen one through the player's own API. On patreon.com a
+script that also ships with the extension (`inpage/hls-filter.js`) runs in the page and removes
+video renditions the screen can't show from the video's HLS playlist before the player reads it;
+it handles the playlist locally and does not send it anywhere. On other sites the extension only
+reads the video's dimensions to show a recommendation in the popup. The extension doesn't read,
+collect or send page content. It makes no network requests of its own and sends nothing to any
+server.
 
 **Remote code**
 
 No, I am not using remote code. All JavaScript is bundled in the package, including the YouTube
-bridge, which is loaded from the extension's own files through `web_accessible_resources`. The
-code has no `eval`, no `new Function`, no remote `<script>` tags and no `fetch` calls.
+bridge, which is loaded from the extension's own files through `web_accessible_resources`, and the
+Patreon HLS filter, which is a content script from the package. The code has no `eval`, no
+`new Function`, no remote `<script>` tags and makes no network requests of its own: the page's
+`fetch` and `XMLHttpRequest` are wrapped only to edit the video playlist the page itself requests.
 
 ## Support
 

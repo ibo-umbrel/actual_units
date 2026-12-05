@@ -3,12 +3,14 @@ import { MSG_APPLY_NOW, MSG_STATUS, type PageStatus } from "../shared/messages.t
 import { DEFAULT_SETTINGS, loadSettings, normalizeSettings, SETTINGS_KEY, type ExtensionSettings } from "../shared/settings.ts";
 import { clampTier, decideTier, usefulDisplayHeight, type ScreenInfo } from "../shared/tiers.ts";
 import { debounce, isContextInvalidated, log, markDead, runtimeAlive, setDebug } from "./runtime.ts";
-import { hasYoutubePlayer, isYoutubeWatchPage, youtube } from "./youtube-client.ts";
+import { isPatreonPage, setHlsCap } from "./patreon-client.ts";
+import { hasYoutubePlayer, isYoutubePlayerPage, youtube } from "./youtube-client.ts";
 
 let settings: ExtensionSettings = { ...DEFAULT_SETTINGS };
 let status: PageStatus = { mode: "idle", displayTier: null, appliedTier: null, sourceHeight: null };
 let running: Promise<void> | null = null;
 let rerunRequested = false;
+let lastLoggedCap: number | null = null;
 
 function readScreen(): ScreenInfo {
   return {
@@ -50,14 +52,39 @@ function reportUniversal(video: HTMLVideoElement): void {
   log("debug", "universal target", status);
 }
 
+function applyPatreon(): void {
+  // Patreon's player has no quality control; cap the HLS renditions it is allowed to choose from.
+  const bounds = { min: settings.minResolution, max: settings.maxResolution };
+  const decision = decideTier(readScreen(), [], bounds);
+  setHlsCap(decision.finalTier, settings.debug);
+  status = {
+    mode: "patreon",
+    displayTier: decision.displayTier,
+    appliedTier: decision.finalTier,
+    sourceHeight: primaryVideo()?.videoHeight || null,
+  };
+  if (decision.finalTier !== lastLoggedCap) log("debug", "patreon hls cap", decision);
+  lastLoggedCap = decision.finalTier;
+}
+
 async function qualityPass(): Promise<void> {
   if (!runtimeAlive()) return;
+  const onPatreon = isPatreonPage();
   if (!settings.enabled) {
+    if (onPatreon) setHlsCap(null, settings.debug);
     status = { mode: "disabled", displayTier: null, appliedTier: null, sourceHeight: null };
     return;
   }
 
-  if (isYoutubeWatchPage()) {
+  if (onPatreon && window === window.top) {
+    if (settings.patreonEnabled) {
+      applyPatreon();
+      return;
+    }
+    setHlsCap(null, settings.debug);
+  }
+
+  if (isYoutubePlayerPage()) {
     if (settings.youtubeEnabled && hasYoutubePlayer()) await applyYoutube();
     return;
   }
@@ -118,11 +145,16 @@ async function boot(): Promise<void> {
   });
 
   ext.runtime.onMessage.addListener((message: { type?: string }, _sender, sendResponse) => {
+    // Embedded players (e.g. YouTube inside a Patreon post) share the tab with the top frame;
+    // they only answer when they control a player, so they never mask the page's own answer.
+    const answers = () => window === window.top || status.mode === "youtube";
     if (message?.type === MSG_APPLY_NOW) {
-      void runPass().then(() => sendResponse({ ok: true, status }));
+      void runPass().then(() => {
+        if (answers()) sendResponse({ ok: true, status });
+      });
       return true;
     }
-    if (message?.type === MSG_STATUS) sendResponse({ ok: true, status });
+    if (message?.type === MSG_STATUS && answers()) sendResponse({ ok: true, status });
     return false;
   });
 

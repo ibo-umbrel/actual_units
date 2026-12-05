@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Actual Units - Smart Video Resolution",
   "version": "0.0.0",
-  "description": "Automatically picks the highest video quality your screen can actually show.",
+  "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube and Patreon.",
   "icons": {
     "16": "icons/icon16x16.png",
     "32": "icons/icon32x32.png",
@@ -18,7 +18,25 @@
   "content_scripts": [
     {
       "matches": ["<all_urls>"],
+      "exclude_matches": ["https://*.patreon.com/*"],
       "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://*.patreon.com/*"],
+      "js": ["inpage/hls-filter.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://*.patreon.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.youtube.com/embed/*", "https://www.youtube-nocookie.com/embed/*"],
+      "js": ["content.js"],
+      "all_frames": true,
       "run_at": "document_idle"
     }
   ],
@@ -34,7 +52,7 @@
   "web_accessible_resources": [
     {
       "resources": ["inpage/youtube-bridge.js"],
-      "matches": ["https://*.youtube.com/*"]
+      "matches": ["https://*.youtube.com/*", "https://*.youtube-nocookie.com/*"]
     }
   ]
 }
