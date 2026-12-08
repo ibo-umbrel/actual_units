@@ -2,7 +2,8 @@ import { ext } from "./browser-api.ts";
 import { isQualityTier, type QualityTier } from "./tiers.ts";
 
 export interface ExtensionSettings {
-  enabled: boolean;
+  /** Pick the best quality for the screen automatically. Off leaves quality to the player (and the user). */
+  autoChoose: boolean;
   youtubeEnabled: boolean;
   patreonEnabled: boolean;
   universalEnabled: boolean;
@@ -14,7 +15,7 @@ export interface ExtensionSettings {
 export const SETTINGS_KEY = "settings";
 
 export const DEFAULT_SETTINGS: Readonly<ExtensionSettings> = {
-  enabled: true,
+  autoChoose: true,
   youtubeEnabled: true,
   patreonEnabled: true,
   universalEnabled: true,
@@ -23,11 +24,16 @@ export const DEFAULT_SETTINGS: Readonly<ExtensionSettings> = {
   debug: false,
 };
 
+type BooleanSetting = "autoChoose" | "youtubeEnabled" | "patreonEnabled" | "universalEnabled" | "debug";
+
 /** Merge stored data with defaults, dropping invalid values. */
 export function normalizeSettings(raw: unknown): ExtensionSettings {
   const input = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
-  const bool = (key: "enabled" | "youtubeEnabled" | "patreonEnabled" | "universalEnabled" | "debug") =>
-    typeof input[key] === "boolean" ? (input[key] as boolean) : DEFAULT_SETTINGS[key];
+  const bool = (key: BooleanSetting, legacyKey?: string) => {
+    if (typeof input[key] === "boolean") return input[key] as boolean;
+    if (legacyKey && typeof input[legacyKey] === "boolean") return input[legacyKey] as boolean;
+    return DEFAULT_SETTINGS[key];
+  };
   const tier = (key: "minResolution" | "maxResolution") => {
     const value = Number(input[key]);
     return isQualityTier(value) ? value : DEFAULT_SETTINGS[key];
@@ -38,7 +44,7 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
   if (minResolution > maxResolution) [minResolution, maxResolution] = [maxResolution, minResolution];
 
   return {
-    enabled: bool("enabled"),
+    autoChoose: bool("autoChoose", "enabled"), // stored as "enabled" before 0.6.0
     youtubeEnabled: bool("youtubeEnabled"),
     patreonEnabled: bool("patreonEnabled"),
     universalEnabled: bool("universalEnabled"),

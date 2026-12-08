@@ -4,20 +4,27 @@ import { loadSettings, saveSettings } from "../shared/settings.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
-const enabled = $<HTMLInputElement>("enabled");
+const autoChoose = $<HTMLInputElement>("autoChoose");
 const tabStatus = $("tabStatus");
 const applyNow = $<HTMLButtonElement>("applyNow");
 
+const AUTO_OFF = "Auto Choose is off, so the player picks the quality";
+
 function describe(status: PageStatus | undefined): string {
   if (!status) return "No video player detected on this tab.";
+  const fits = `your screen fits up to ${status.displayTier}p`;
   switch (status.mode) {
-    case "disabled":
-      return "Extension is disabled.";
     case "youtube":
-      return `YouTube: set to ${status.appliedTier}p (your screen fits up to ${status.displayTier}p).`;
+    case "embedded": {
+      const name = status.mode === "youtube" ? "YouTube" : "Embedded YouTube";
+      if (status.selection === "off") return `${name}: ${AUTO_OFF} (${fits}).`;
+      return `${name}: set to ${status.appliedTier}p (${fits}).`;
+    }
     case "patreon":
-      return `Patreon: streams capped at ${status.appliedTier}p (your screen fits up to ${status.displayTier}p).`;
-    case "universal":
+      if (status.selection === "manual") return `Patreon: set to ${status.appliedTier}p in the player's quality menu (${fits}).`;
+      if (status.selection === "off") return `Patreon: ${AUTO_OFF}. Use the quality button on the video to pick one.`;
+      return `Patreon: streams capped at ${status.appliedTier}p (${fits}).`;
+    case "html":
       return `Video detected${status.sourceHeight ? ` (${status.sourceHeight}p source)` : ""}. Sensible target: ${status.displayTier}p — this site has no quality API to control.`;
     default:
       return "No video player detected on this tab.";
@@ -42,11 +49,11 @@ async function refreshStatus(type = MSG_STATUS): Promise<void> {
 }
 
 async function init(): Promise<void> {
-  enabled.checked = (await loadSettings()).enabled;
+  autoChoose.checked = (await loadSettings()).autoChoose;
   void refreshStatus();
 
-  enabled.addEventListener("change", async () => {
-    await saveSettings({ enabled: enabled.checked });
+  autoChoose.addEventListener("change", async () => {
+    await saveSettings({ autoChoose: autoChoose.checked });
     window.setTimeout(() => void refreshStatus(), 300);
   });
 

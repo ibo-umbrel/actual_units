@@ -3,6 +3,30 @@
 All notable changes to this project are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Quality button on Patreon videos: pick any quality the video offers, or *Auto Choose*. The
+  choice applies to the playing video at once, wins over automatic selection and the min/max
+  limits, and lasts until *Auto Choose* is picked again or the page is reloaded.
+
+### Changed
+- The "Enabled" switch is now **Auto Choose** (on by default). Turning it off only stops automatic
+  quality selection: YouTube players get their own *Auto* back, Patreon streams are no longer
+  limited, and the Patreon quality button, status and other features keep working. A stored
+  "off" from the old switch carries over.
+- Player support is split into separate features (YouTube, embedded YouTube, Patreon, other HTML5
+  players) behind one `PlayerFeature` interface in `src/content/players/`; shared quality
+  selection lives in `src/shared/quality.ts`. The popup now names embedded YouTube players.
+- On Patreon, a captured hls.js player is limited through its API and keeps every rendition in its
+  playlist, so raising the limit no longer reloads the stream (which blanked the video).
+- The content script no longer matches a top-level `youtube.com/embed/` page twice.
+
+### Fixed
+- Raising the maximum quality (or *Apply now* after raising it) had no effect on a playing Patreon
+  video until the page was refreshed. Lowering the cap switched hls.js to a fixed level through
+  `nextLevel`, and the raised cap never released it; the player now returns to adaptive switching.
+
 ## [0.5.0] - 2026-12-05
 
 ### Added

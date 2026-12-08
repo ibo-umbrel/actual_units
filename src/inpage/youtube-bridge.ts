@@ -46,6 +46,14 @@ if (!globalScope[marker]) {
     return true;
   }
 
+  function resetQuality(): boolean {
+    const player = getPlayer();
+    if (!player) return false;
+    player.setPlaybackQualityRange?.("auto", "auto");
+    player.setPlaybackQuality?.("auto");
+    return true;
+  }
+
   window.addEventListener("message", (event: MessageEvent) => {
     if (event.source !== window) return;
     const data = event.data as { source?: string; id?: unknown; type?: string; payload?: { tier?: unknown } };
@@ -56,6 +64,7 @@ if (!globalScope[marker]) {
     try {
       if (data.type === "GET_STATE") result = getState();
       else if (data.type === "APPLY_TIER") result = applyTier(data.payload?.tier);
+      else if (data.type === "RESET_QUALITY") result = resetQuality();
       else ok = false;
     } catch {
       ok = false;

@@ -1,5 +1,5 @@
 /**
- * Finds the hls.js player instances the page creates, so a cap change can reach a video that
+ * Finds the hls.js player instances the page creates, so a target change can reach a video that
  * is already playing (the playlist filter only affects playlists loaded afterwards).
  *
  * hls.js assigns `this._autoLevelCapping = -1` in its constructor. A temporary accessor on
@@ -7,6 +7,7 @@
  * the property back into an ordinary own property so hls.js behaves exactly as before.
  */
 import { levelCapIndex } from "../shared/hls.ts";
+import type { HlsTarget } from "../shared/messages.ts";
 
 interface HlsLevel {
   height?: number;
@@ -18,22 +19,33 @@ interface HlsInstance {
   autoLevelEnabled?: boolean;
   currentLevel: number;
   nextLevel: number;
+  loadLevel: number;
+  nextAutoLevel?: number;
   url?: string | null;
   media?: HTMLMediaElement | null;
   config?: { startPosition?: number | undefined };
   loadSource?: (url: string) => void;
+  on?: (event: string, listener: () => void) => void;
   once?: (event: string, listener: () => void) => void;
 }
 
 const CAPTURE_PROPERTY = "_autoLevelCapping";
 const MANIFEST_PARSED_EVENT = "hlsManifestParsed";
+const LEVEL_SWITCHED_EVENT = "hlsLevelSwitched";
 const instances = new Set<WeakRef<HlsInstance>>();
+
+/**
+ * Players we put in hls.js's manual level mode: "lock" for the user's choice, "switch" to reach a
+ * new cap at once. In manual mode hls.js ignores autoLevelCapping, so it must be undone.
+ */
+const manualLevels = new WeakMap<HlsInstance, "lock" | "switch">();
 
 function isHlsInstance(value: object): value is HlsInstance {
   return typeof (value as HlsInstance).loadSource === "function";
 }
 
-export function startCapturingHlsInstances(onCaptured: () => void): void {
+/** Record every hls.js instance, and apply the current target to each video it loads. */
+export function startCapturingHlsInstances(currentTarget: () => HlsTarget, onCaptured: () => void): void {
   Object.defineProperty(Object.prototype, CAPTURE_PROPERTY, {
     configurable: true,
     enumerable: false,
@@ -43,7 +55,10 @@ export function startCapturingHlsInstances(onCaptured: () => void): void {
     set(this: object, value: unknown) {
       Object.defineProperty(this, CAPTURE_PROPERTY, { value, writable: true, configurable: true, enumerable: true });
       if (isHlsInstance(this)) {
-        instances.add(new WeakRef(this));
+        const hls = this;
+        instances.add(new WeakRef(hls));
+        // The constructor is still running; subscribe once it has finished.
+        window.setTimeout(() => hls.on?.(MANIFEST_PARSED_EVENT, () => applyTarget(hls, currentTarget(), false)));
         onCaptured();
       }
     },
@@ -64,17 +79,59 @@ export function hasHlsInstances(): boolean {
   return liveInstances().length > 0;
 }
 
-/** Cap (or uncap, with null) the levels a running player may use. Returns how many it reached. */
-export function applyCapToPlayers(cap: number | null): number {
+/**
+ * Switch to `index` soon, then give level choice back to hls.js's adaptive logic. Left alone, the
+ * player would keep playing what it already buffered at the old level before switching.
+ */
+function switchNow(hls: HlsInstance, index: number): void {
+  // nextLevel flushes the buffer ahead and switches on the next fragment, but it also turns on manual mode.
+  // (currentLevel would switch faster, but stalled playback in testing with hls.js 1.7.)
+  hls.nextLevel = index;
+  manualLevels.set(hls, "switch");
+  hls.once?.(LEVEL_SWITCHED_EVENT, () => {
+    if (manualLevels.get(hls) !== "switch") return;
+    manualLevels.delete(hls);
+    hls.loadLevel = -1;
+  });
+}
+
+/** `playing` is false when a new manifest was just parsed, so there is no buffer to replace. */
+function applyTarget(hls: HlsInstance, target: HlsTarget, playing: boolean): boolean {
+  const levels = hls.levels ?? [];
+  if (levels.length === 0) return false; // manifest not parsed yet; the manifest-parsed listener covers it
+
+  if (target.lock !== null) {
+    const index = levelCapIndex(levels, target.lock);
+    hls.autoLevelCapping = index;
+    if (playing) hls.nextLevel = index;
+    else hls.loadLevel = index;
+    manualLevels.set(hls, "lock");
+    return true;
+  }
+
+  const index = levelCapIndex(levels, target.cap);
+  hls.autoLevelCapping = index;
+  if (manualLevels.has(hls)) {
+    manualLevels.delete(hls);
+    hls.loadLevel = -1; // back to adaptive switching, which respects the new cap
+  }
+
+  const current = hls.currentLevel;
+  if (!playing || current < 0) return true;
+  const highest = index >= 0 ? index : levels.length - 1;
+  // hls.js's own pick for the next fragment, which already respects the cap and the bandwidth.
+  const adaptive = Math.min(hls.nextAutoLevel ?? highest, highest);
+  // Switch when the cap is now below what is playing, or was raised and the connection allows more.
+  if (current > highest || adaptive > current) switchNow(hls, adaptive);
+  return true;
+}
+
+/** Apply the target to running players. Returns how many it reached. */
+export function applyTargetToPlayers(target: HlsTarget): number {
   let reached = 0;
   for (const hls of liveInstances()) {
     try {
-      const levels = hls.levels ?? [];
-      if (levels.length === 0) continue; // manifest not parsed yet; the playlist filter covers it
-      const index = levelCapIndex(levels, cap);
-      hls.autoLevelCapping = index;
-      if (index >= 0 && hls.currentLevel > index) hls.nextLevel = index; // drop to a fitting level on the next fragment
-      reached++;
+      if (applyTarget(hls, target, true)) reached++;
     } catch {
       // a player we don't understand: leave it alone
     }
@@ -83,8 +140,8 @@ export function applyCapToPlayers(cap: number | null): number {
 }
 
 /**
- * Reload the master playlist from the current position, so a raised cap can bring back levels
- * the playlist filter had removed.
+ * Reload the master playlist from the current position, so a raised limit can bring back levels
+ * the playlist filter had removed. The manifest-parsed listener then applies the target.
  */
 export function reloadPlayers(): number {
   let reloaded = 0;
@@ -97,10 +154,11 @@ export function reloadPlayers(): number {
       hls.once?.(MANIFEST_PARSED_EVENT, () => {
         if (config) config.startPosition = previousStart;
       });
+      manualLevels.delete(hls); // loading a source resets hls.js to adaptive mode
       hls.loadSource(hls.url);
       reloaded++;
     } catch {
-      // ignore: the new cap then applies from the next video
+      // ignore: the new target then applies from the next video
     }
   }
   return reloaded;

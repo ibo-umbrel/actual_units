@@ -1,20 +1,15 @@
-import { ext } from "../shared/browser-api.ts";
+import { ext } from "../../shared/browser-api.ts";
 import {
   BRIDGE_REQ_SOURCE,
   BRIDGE_RES_SOURCE,
   type BridgeRequestType,
   type BridgeState,
-} from "../shared/messages.ts";
-import type { QualityTier } from "../shared/tiers.ts";
-import { isYoutubePlayerUrl } from "../shared/youtube-url.ts";
-import { log, runtimeAlive } from "./runtime.ts";
+} from "../../shared/messages.ts";
+import type { QualityTier } from "../../shared/tiers.ts";
+import { log, runtimeAlive } from "../runtime.ts";
 
 const BRIDGE_SCRIPT_ID = "svrm-youtube-bridge";
 const BRIDGE_TIMEOUT_MS = 1000;
-
-export function isYoutubePlayerPage(url = window.location): boolean {
-  return isYoutubePlayerUrl(url);
-}
 
 export function hasYoutubePlayer(): boolean {
   return document.querySelector(".html5-video-player") !== null;
@@ -68,4 +63,6 @@ function request<T>(type: BridgeRequestType, payload?: unknown, retry = true): P
 export const youtube = {
   getState: () => request<BridgeState>("GET_STATE"),
   applyTier: (tier: QualityTier) => request<boolean>("APPLY_TIER", { tier }),
+  /** Hand quality back to the player's own Auto. */
+  resetQuality: () => request<boolean>("RESET_QUALITY"),
 };

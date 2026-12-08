@@ -10,6 +10,18 @@ function resolutionHeight(line: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
+/** Every rendition height a master playlist offers, ascending and without duplicates. */
+export function playlistHeights(text: string): number[] {
+  if (!isMasterPlaylist(text)) return [];
+  const heights = new Set<number>();
+  for (const line of text.split("\n")) {
+    if (!line.trim().startsWith(STREAM_INF + ":")) continue;
+    const height = resolutionHeight(line);
+    if (height !== null && height > 0) heights.add(height);
+  }
+  return [...heights].sort((a, b) => a - b);
+}
+
 interface Variant {
   start: number;
   end: number; // exclusive: the tag line plus its URI line

@@ -38,11 +38,18 @@ test("pickAvailableTier never returns an unavailable tier", () => {
 });
 
 test("normalizeSettings fills defaults and fixes bad values", () => {
-  const s = normalizeSettings({ enabled: false, minResolution: 1080, maxResolution: 480, debug: "yes" });
-  assert.equal(s.enabled, false);
+  const s = normalizeSettings({ autoChoose: false, minResolution: 1080, maxResolution: 480, debug: "yes" });
+  assert.equal(s.autoChoose, false);
   assert.equal(s.minResolution, 480);
   assert.equal(s.maxResolution, 1080);
   assert.equal(s.debug, false);
   assert.equal(normalizeSettings(undefined).maxResolution, 2160);
   assert.equal(normalizeSettings({ maxResolution: 999 }).maxResolution, 2160);
+});
+
+test("Auto Choose is on by default and keeps a choice stored under the old name", () => {
+  assert.equal(normalizeSettings(undefined).autoChoose, true);
+  assert.equal(normalizeSettings({ enabled: false }).autoChoose, false);
+  assert.equal(normalizeSettings({ enabled: false, autoChoose: true }).autoChoose, true);
+  assert.equal("enabled" in normalizeSettings({ enabled: false }), false);
 });

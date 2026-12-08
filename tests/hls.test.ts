@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { capMasterPlaylist, isMasterPlaylist, levelCapIndex } from "../src/shared/hls.ts";
+import { capMasterPlaylist, isMasterPlaylist, levelCapIndex, playlistHeights } from "../src/shared/hls.ts";
 
 const master = [
   "#EXTM3U",
@@ -48,4 +48,14 @@ test("levelCapIndex picks the best fitting level for hls.js capping", () => {
   assert.equal(levelCapIndex(levels, 100), 0);
   assert.equal(levelCapIndex(levels, null), -1);
   assert.equal(levelCapIndex([], 720), -1);
+});
+
+test("playlistHeights lists every rendition height once, ignoring I-frame streams", () => {
+  const duplicate = master.replace(
+    "1080.m3u8",
+    "1080.m3u8\n#EXT-X-STREAM-INF:BANDWIDTH=6000000,RESOLUTION=1920x1080\n1080b.m3u8"
+  );
+  assert.deepEqual(playlistHeights(duplicate), [360, 720, 1080, 2160]);
+  assert.deepEqual(playlistHeights(capMasterPlaylist(master, 1080)), [360, 720, 1080]);
+  assert.deepEqual(playlistHeights("#EXTM3U\n#EXTINF:6,\nseg0.ts\n"), []);
 });

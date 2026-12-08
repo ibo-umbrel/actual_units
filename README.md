@@ -17,7 +17,7 @@ streams wasted on a 1080p one.
 | Site | What it does |
 | --- | --- |
 | **YouTube** | Sets the player's quality to the best your screen can show and keeps it there. Works on watch pages and on YouTube videos embedded in other sites. |
-| **Patreon** | Patreon's player has no quality menu, so the extension limits its HLS stream to the renditions your screen can show. Changing the limit (or pressing *Apply now*) takes effect on the video that is already playing. |
+| **Patreon** | Patreon's player has no quality menu, so the extension limits its HLS stream to the renditions your screen can show, and adds a quality button to the video for picking any quality the video offers (or going back to *Auto Choose*). Changing the limit (or pressing *Apply now*) takes effect on the video that is already playing, both up and down. |
 | **Crunchyroll** | On the way. |
 | **Other sites** | The extension detects the video and shows the sensible target in the popup, but generic HTML5 players expose no quality API to control. |
 
@@ -31,6 +31,11 @@ streams wasted on a 1080p one.
 
 On YouTube that quality is set through the player. On Patreon it becomes the ceiling for the
 stream's adaptive switching.
+
+This is **Auto Choose**, on by default. Turn it off in the popup or Settings to leave quality to
+the player; everything else keeps working, including Patreon's quality button. A quality picked
+with that button wins over Auto Choose and the min/max limits, and lasts until you pick *Auto
+Choose* again or reload the page.
 
 It re-checks on navigation, resize, fullscreen, monitor/DPR changes and new videos, and only
 touches the player when the quality actually needs to change.
@@ -65,11 +70,12 @@ pnpm publish:edge   # upload release/…-chrome.zip to Edge Add-ons and submit i
 ```
 src/
   background/   service worker (install handler)
-  content/      content script: decision loop, YouTube bridge client, Patreon cap sender
+  content/      content script: pass scheduling and popup messaging (index.ts), quality menu
+    players/    one module per player type (youtube, embedded, patreon, html) behind PlayerFeature
   inpage/       page-context scripts: YouTube player bridge, Patreon HLS playlist filter
   popup/        toolbar popup
   options/      settings page
-  shared/       tiers & decision logic, HLS playlist filtering, settings, message constants
+  shared/       tiers & quality selection, HLS playlist helpers, settings, message constants
   manifest.json Chromium manifest; version is filled in from package.json at build time
 tests/          unit tests (node:test)
 scripts/        build & packaging; targets.ts derives the Firefox manifest from the Chromium one
@@ -115,7 +121,7 @@ On other sites it only shows the recommended quality in the popup.
 
 **Storage justification**
 
-The `storage` permission (chrome.storage.sync) saves the user's settings: whether the extension is
+The `storage` permission (chrome.storage.sync) saves the user's settings: whether Auto Choose is
 on, whether it's on for YouTube, for Patreon and for other sites, the minimum and maximum quality,
 and debug logging. Syncing keeps these settings the same on all of the user's devices. Nothing else
 is stored. No browsing history, video data or personal information is saved.
@@ -144,7 +150,7 @@ Patreon HLS filter, which is a content script from the package. The code has no 
 
 ## Support
 
-If this saves you bandwidth, you can [support me on Patreon](https://www.patreon.com/c/IBO_Umbrel).
+If this saves you bandwidth, you can [support me](https://ibo-umbrel.github.io/support/).
 
 ## License
 
