@@ -5,7 +5,7 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
-## [1.0.0] - 2026-12-08
+## [1.0.1] - 2026-12-08
 
 ### Added
 - Quality button on Patreon videos: pick any quality the video offers, or *Auto Choose*. The
