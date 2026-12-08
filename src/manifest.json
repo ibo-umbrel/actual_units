@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Actual Units - Smart Video Resolution",
+  "name": "Actual Units - True-to-Screen Video Quality",
   "version": "0.0.0",
   "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube and Patreon.",
   "icons": {

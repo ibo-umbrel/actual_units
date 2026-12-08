@@ -11,6 +11,7 @@ All notable changes to this project are documented here. Format follows
   limits, and lasts until *Auto Choose* is picked again or the page is reloaded.
 
 ### Changed
+- Renamed to **Actual Units - True-to-Screen Video Quality** (was *Actual Units - Smart Video Resolution*).
 - The "Enabled" switch is now **Auto Choose** (on by default). Turning it off only stops automatic
   quality selection: YouTube players get their own *Auto* back, Patreon streams are no longer
   limited, and the Patreon quality button, status and other features keep working. A stored

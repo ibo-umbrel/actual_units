@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <!-- Same mark as scripts/icons.ts (unit geometry × 300): rounded tile, "fit to screen" brackets, play triangle. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b7bff" />
+      <stop offset="1" stop-color="#084fd0" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="300" rx="66" fill="url(#tile)" />
+  <g fill="none" stroke="#fff" stroke-width="22.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M71.25 131.25V71.25H131.25" />
+    <path d="M168.75 71.25H228.75V131.25" />
+    <path d="M228.75 168.75V228.75H168.75" />
+    <path d="M131.25 228.75H71.25V168.75" />
+  </g>
+  <path d="M117.5 105L198.5 150L117.5 195Z" fill="#fff" />
+</svg>

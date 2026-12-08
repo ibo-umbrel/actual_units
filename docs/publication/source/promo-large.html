@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Actual Units – large promotional tile (1400 × 560)</title>
+    <link rel="stylesheet" href="tiles.css" />
+    <style>
+      .tile { width: 1400px; height: 560px; }
+      .intro { position: absolute; left: 96px; top: 50%; transform: translateY(-50%); width: 500px; }
+      .brand { gap: 24px; }
+      .brand img { width: 96px; height: 96px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25)); }
+      .brand__name { font-size: 64px; line-height: 72px; }
+      .tagline { margin-top: 32px; font-size: 34px; line-height: 44px; }
+      .sites { margin: 16px 0 0; font: 400 22px/30px var(--font-text); color: rgba(255, 255, 255, 0.72); }
+
+      .video { position: absolute; left: 708px; top: 64px; width: 600px; height: 338px; }
+      .quality { top: 16px; right: 16px; }
+
+      .popup { position: absolute; left: 640px; top: 300px; width: 320px; padding: 16px; display: grid; gap: 16px; }
+      .popup__header { display: flex; align-items: center; gap: 12px; font: var(--type-subtitle); }
+      .popup__header img { width: 24px; height: 24px; }
+      .popup__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="intro">
+        <div class="brand">
+          <img src="logo.svg" alt="" />
+          <p class="brand__name">Actual Units</p>
+        </div>
+        <p class="tagline">Video quality that matches your screen.</p>
+        <p class="sites">Works on YouTube and Patreon.</p>
+      </div>
+
+      <div class="video">
+        <div class="quality">
+          <div class="quality__button acrylic">Auto Choose · 1440p</div>
+          <div class="quality__menu acrylic">
+            <div class="quality__item quality__item--checked">Auto Choose</div>
+            <div class="quality__item">2160p</div>
+            <div class="quality__item quality__item--hover">1440p</div>
+            <div class="quality__item">1080p</div>
+            <div class="quality__item">720p</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="popup surface">
+        <div class="popup__header"><img src="logo.svg" alt="" />Actual Units</div>
+        <div class="card">
+          <div>
+            <div>Auto Choose</div>
+            <div class="card__description">Patreon: streams capped at 1440p (your screen fits up to 1440p).</div>
+          </div>
+          <div class="switch"></div>
+        </div>
+        <div class="popup__buttons">
+          <div class="button button--accent">Apply now</div>
+          <div class="button">Settings</div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

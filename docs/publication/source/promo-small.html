@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Actual Units – small promotional tile (440 × 280)</title>
+    <link rel="stylesheet" href="tiles.css" />
+    <style>
+      .tile { width: 440px; height: 280px; padding: 36px 36px 0; }
+      .brand { gap: 16px; }
+      .brand img { width: 64px; height: 64px; filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25)); }
+      .brand__name { font-size: 36px; line-height: 44px; }
+      .tagline { margin-top: 20px; font-size: 21px; line-height: 28px; max-width: 300px; }
+      .chip { position: absolute; left: 36px; bottom: 36px; display: flex; align-items: center; gap: 12px;
+        padding: 8px 12px; border-radius: var(--radius-overlay); box-shadow: var(--shadow-flyout); }
+    </style>
+  </head>
+  <body>
+    <div class="tile">
+      <div class="brand">
+        <img src="logo.svg" alt="" />
+        <p class="brand__name">Actual Units</p>
+      </div>
+      <p class="tagline">Video quality that matches your screen.</p>
+      <div class="chip surface">
+        <span>Auto Choose · 1440p</span>
+        <span class="switch"></span>
+      </div>
+    </div>
+  </body>
+</html>

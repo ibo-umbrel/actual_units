@@ -1,4 +1,4 @@
-# Actual Units – Smart Video Resolution
+# Actual Units – True-to-Screen Video Quality
 
 **Stop "Auto" quality from dropping your videos to low resolution.** Actual Units is a Manifest V3
 browser extension for Chromium browsers and Firefox that sets video quality for you: the highest
@@ -64,6 +64,7 @@ pnpm build          # production build of both browsers
 pnpm check          # typecheck + tests + production build
 pnpm package        # build and zip each browser into release/
 pnpm icons          # regenerate src/icons/*.png from scripts/icons.ts
+pnpm store-assets   # render the store logo and promo tiles in docs/publication/ (needs Chrome or Edge)
 pnpm publish:edge   # upload release/…-chrome.zip to Edge Add-ons and submit it (needs EDGE_* env vars)
 ```
 
