@@ -30,7 +30,6 @@ function copyStatic(target: BrowserTarget, dist: string): void {
   const manifest = manifestFor(target, base, pkg.version);
   writeFileSync(resolve(dist, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   cpSync(resolve(src, "icons"), resolve(dist, "icons"), { recursive: true });
-  cpSync(resolve(src, "ui.css"), resolve(dist, "ui.css"));
   for (const page of ["popup", "options"]) {
     mkdirSync(resolve(dist, page), { recursive: true });
     cpSync(resolve(src, page, "index.html"), resolve(dist, page, "index.html"));
@@ -50,11 +49,14 @@ function buildOptions(target: BrowserTarget, dist: string): esbuild.BuildOptions
   };
   const entries: esbuild.BuildOptions[] = [
     { entryPoints: { background: "src/background/index.ts" }, format: "esm" },
-    { entryPoints: { content: "src/content/index.ts" }, format: "iife" },
+    // The quality menu inlines the design tokens into its shadow root as text.
+    { entryPoints: { content: "src/content/index.ts" }, format: "iife", loader: { ".css": "text" } },
     { entryPoints: { "inpage/youtube-bridge": "src/inpage/youtube-bridge.ts" }, format: "iife" },
     { entryPoints: { "inpage/hls-filter": "src/inpage/hls-filter.ts" }, format: "iife" },
     { entryPoints: { "popup/popup": "src/popup/index.ts" }, format: "iife" },
     { entryPoints: { "options/options": "src/options/index.ts" }, format: "iife" },
+    // Shared page styles, with styles/tokens.css bundled in through @import.
+    { entryPoints: { ui: "src/ui.css" } },
   ];
   return entries.map((options) => ({ ...common, ...options }));
 }

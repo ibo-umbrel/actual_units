@@ -5,24 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Actual Units – Settings</title>
     <link rel="stylesheet" href="../ui.css" />
-    <style>main { max-width: 520px; margin: 24px auto; }</style>
+    <style>
+      .page { max-width: 640px; margin: 0 auto; padding: var(--space-xxl) var(--space-xl); gap: var(--space-xl); }
+      .page-header__icon { width: 32px; height: 32px; }
+      .page-header__title { font: var(--type-title); }
+      #form { display: grid; gap: var(--space-xl); }
+    </style>
   </head>
   <body>
-    <main>
-      <section class="card">
-        <h1>Actual Units – Settings</h1>
-        <p class="muted">Quality is chosen from your screen resolution and pixel density, then kept inside these limits.</p>
-      </section>
+    <main class="page">
+      <header class="page-header">
+        <img class="page-header__icon" src="../icons/icon48x48.png" alt="" />
+        <h1 class="page-header__title">Actual Units – Settings</h1>
+        <p class="page-header__description">Quality is chosen from your screen resolution and pixel density, then kept inside these limits.</p>
+      </header>
 
-      <form id="form" class="card">
-        <label class="row"><span>Auto Choose</span><input name="autoChoose" type="checkbox" /></label>
-        <label class="row"><span>Control YouTube quality</span><input name="youtubeEnabled" type="checkbox" /></label>
-        <label class="row"><span>Control Patreon quality</span><input name="patreonEnabled" type="checkbox" /></label>
-        <label class="row"><span>Detect videos on other sites</span><input name="universalEnabled" type="checkbox" /></label>
-        <label class="row"><span>Minimum resolution</span><select name="minResolution"></select></label>
-        <label class="row"><span>Maximum resolution</span><select name="maxResolution"></select></label>
-        <label class="row"><span>Debug logging (console)</span><input name="debug" type="checkbox" /></label>
-        <p id="status" class="muted" aria-live="polite"></p>
+      <form id="form">
+        <fieldset class="settings-group">
+          <legend class="settings-group__title">General</legend>
+          <label class="settings-card"><span>Auto Choose</span><input name="autoChoose" class="switch" type="checkbox" role="switch" /></label>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend class="settings-group__title">Sites</legend>
+          <label class="settings-card"><span>Control YouTube quality</span><input name="youtubeEnabled" class="switch" type="checkbox" role="switch" /></label>
+          <label class="settings-card"><span>Control Patreon quality</span><input name="patreonEnabled" class="switch" type="checkbox" role="switch" /></label>
+          <label class="settings-card"><span>Detect videos on other sites</span><input name="universalEnabled" class="switch" type="checkbox" role="switch" /></label>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend class="settings-group__title">Resolution limits</legend>
+          <label class="settings-card"><span>Minimum resolution</span><select name="minResolution" class="combo"></select></label>
+          <label class="settings-card"><span>Maximum resolution</span><select name="maxResolution" class="combo"></select></label>
+        </fieldset>
+
+        <fieldset class="settings-group">
+          <legend class="settings-group__title">Advanced</legend>
+          <label class="settings-card"><span>Debug logging (console)</span><input name="debug" class="switch" type="checkbox" role="switch" /></label>
+        </fieldset>
+
+        <p id="status" class="status status--success" aria-live="polite"></p>
       </form>
     </main>
     <script src="options.js"></script>

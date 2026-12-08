@@ -4,31 +4,32 @@
     <meta charset="UTF-8" />
     <title>Actual Units</title>
     <link rel="stylesheet" href="../ui.css" />
-    <style>body { width: 320px; }</style>
+    <style>body { width: 320px; min-height: 0; }</style>
   </head>
   <body>
-    <main>
-      <section class="card">
-        <h1>Actual Units</h1>
-        <p class="muted">Picks the highest video quality your screen can actually show.</p>
-      </section>
+    <main class="page">
+      <header class="page-header">
+        <img class="page-header__icon" src="../icons/icon32x32.png" alt="" />
+        <h1 class="page-header__title">Actual Units</h1>
+        <p class="page-header__description">Picks the highest video quality your screen can actually show.</p>
+      </header>
 
-      <section class="card">
-        <label class="row">
-          <span>Auto Choose</span>
-          <input id="autoChoose" type="checkbox" />
+      <section class="settings-group" aria-label="This tab">
+        <label class="settings-card">
+          <span class="settings-card__text">
+            <span id="autoChooseLabel">Auto Choose</span>
+            <span id="tabStatus" class="settings-card__description">Checking this tab…</span>
+          </span>
+          <input id="autoChoose" class="switch" type="checkbox" role="switch" aria-labelledby="autoChooseLabel" aria-describedby="tabStatus" />
         </label>
-        <p id="tabStatus" class="muted">Checking this tab…</p>
       </section>
 
-      <section class="card">
-        <button id="applyNow" type="button">Apply now</button>
-        <button id="openOptions" type="button" class="secondary">Settings</button>
-      </section>
+      <div class="button-row">
+        <button id="applyNow" type="button" class="button button--accent">Apply now</button>
+        <button id="openOptions" type="button" class="button">Settings</button>
+      </div>
 
-      <section class="card">
-        <button id="donate" type="button" class="secondary">Support me</button>
-      </section>
+      <button id="donate" type="button" class="button button--subtle">Support me</button>
     </main>
     <script src="popup.js"></script>
   </body>

@@ -1,78 +1,351 @@
-:root {
-  color-scheme: light dark;
-  --bg: #f7f8fa;
-  --card: #ffffff;
-  --text: #161a23;
-  --muted: #586177;
-  --accent: #0b63f6;
-  --accent-strong: #084fd0;
-  --ok: #0a8f4d;
-  --border: #d7deea;
-  --neutral: #111827;
+/* Styles for the extension pages (popup and settings). Tokens live in styles/tokens.css. */
+@import "./styles/tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f131a;
-    --card: #171c25;
-    --text: #e8ecf3;
-    --muted: #9aa4b8;
-    --accent: #3b82f6;
-    --accent-strong: #2563eb;
-    --ok: #34d399;
-    --border: #2a3242;
-    --neutral: #2a3242;
-  }
-}
-
-* { box-sizing: border-box; }
-
+/* Mica: an opaque window base with a faint tint. */
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+  min-height: 100vh;
+  background: var(--mica-tint) fixed, var(--mica-base);
+  color: var(--text-primary);
+  font: var(--type-body);
+  -webkit-font-smoothing: antialiased;
 }
 
-main { padding: 14px; display: grid; gap: 12px; }
+h1,
+h2,
+p {
+  margin: 0;
+}
 
-.card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px;
+.page {
   display: grid;
-  gap: 8px;
+  gap: var(--space-l);
+  padding: var(--space-l);
 }
 
-h1 { margin: 0; font-size: 16px; }
-p { margin: 0; }
-.muted { color: var(--muted); font-size: 12px; }
-.ok { color: var(--ok); font-weight: 600; }
-
-label.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-
-select {
-  font: inherit;
-  padding: 4px 6px;
-  border-radius: 8px;
-  border: 1px solid var(--border);
-  background: var(--card);
-  color: var(--text);
+/* App header: icon, title and a one-line description. */
+.page-header {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--space-m);
+  align-items: center;
+}
+.page-header__icon {
+  width: 24px;
+  height: 24px;
+}
+.page-header__title {
+  font: var(--type-subtitle);
+}
+.page-header__description {
+  grid-column: 1 / -1;
+  margin-top: var(--space-s);
+  color: var(--text-secondary);
 }
 
-button {
-  appearance: none;
+/* A titled group of settings cards, as in the Windows Settings app. */
+.settings-group {
+  display: grid;
+  gap: var(--space-xs);
+  margin: 0;
+  padding: 0;
   border: 0;
-  border-radius: 10px;
-  padding: 10px 12px;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  width: 100%;
-  color: #fff;
-  background: var(--accent);
+  min-width: 0;
 }
-button:hover { background: var(--accent-strong); }
-button:disabled { opacity: 0.6; cursor: wait; }
-button.secondary { background: var(--neutral); }
+.settings-group__title {
+  margin-bottom: var(--space-xs);
+  padding: 0;
+  font: var(--type-body-strong);
+}
+
+/* One setting: label (and optional description) on the left, its control on the right. */
+.settings-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-l);
+  min-height: 64px;
+  padding: var(--space-m) var(--space-l);
+  background: var(--card-fill);
+  border: 1px solid var(--card-stroke);
+  border-radius: var(--radius-control);
+  background-clip: padding-box;
+  transition: background-color var(--duration-fast) linear;
+}
+.settings-card__text {
+  display: grid;
+  gap: var(--space-xxs);
+  min-width: 0;
+}
+.settings-card__description {
+  color: var(--text-secondary);
+  font: var(--type-caption);
+}
+/* The whole card toggles its switch, so it reacts like a button. */
+label.settings-card:has(.switch) {
+  cursor: pointer;
+}
+label.settings-card:has(.switch:not(:disabled)):hover {
+  background-color: var(--control-fill-hover);
+}
+label.settings-card:has(.switch:not(:disabled)):active {
+  background-color: var(--control-fill-pressed);
+}
+
+.status {
+  min-height: 16px;
+  color: var(--text-secondary);
+  font: var(--type-caption);
+}
+.status--success {
+  color: var(--text-success);
+}
+
+/* Focus visual: a 2px outer stroke with a 1px inner stroke, as Windows draws it. */
+:focus-visible {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--focus-inner);
+}
+
+/* Buttons: standard, accent and subtle. */
+.button {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 5px 11px 6px;
+  font: var(--type-body);
+  color: var(--text-primary);
+  background: var(--control-fill);
+  border: 1px solid var(--control-stroke);
+  border-bottom-color: var(--control-stroke-elevated);
+  border-radius: var(--radius-control);
+  background-clip: padding-box;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--duration-fast) linear, color var(--duration-fast) linear;
+}
+.button:hover {
+  background-color: var(--control-fill-hover);
+}
+.button:active {
+  background-color: var(--control-fill-pressed);
+  border-bottom-color: var(--control-stroke);
+  color: var(--text-secondary);
+}
+.button:disabled {
+  background-color: var(--control-fill-disabled);
+  border-color: var(--control-stroke);
+  color: var(--text-disabled);
+  cursor: wait;
+}
+
+.button--accent {
+  color: var(--text-on-accent);
+  background-color: var(--accent);
+  border-color: rgba(255, 255, 255, 0.08);
+  border-bottom-color: var(--accent-stroke-elevated);
+}
+.button--accent:hover {
+  background-color: var(--accent-hover);
+}
+.button--accent:active {
+  background-color: var(--accent-pressed);
+  border-color: transparent;
+  color: var(--text-on-accent-secondary);
+}
+.button--accent:disabled {
+  background-color: var(--accent-disabled);
+  border-color: transparent;
+  color: var(--text-on-accent-disabled);
+}
+
+.button--subtle {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--accent);
+}
+.button--subtle:hover {
+  background-color: var(--subtle-fill-hover);
+}
+.button--subtle:active {
+  background-color: var(--subtle-fill-pressed);
+  border-color: transparent;
+  color: var(--accent-pressed);
+}
+
+.button-row {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  gap: var(--space-s);
+}
+
+/* Toggle switch: a checkbox with role="switch", drawn as the Windows toggle. */
+.switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--control-strong-stroke);
+  border-radius: 10px;
+  background-color: var(--control-alt-fill);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) linear, border-color var(--duration-fast) linear;
+}
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 3px;
+  width: 12px;
+  height: 12px;
+  border-radius: 7px;
+  background-color: var(--text-secondary);
+  transform: translateY(-50%);
+  transition: left var(--duration-normal) var(--ease-point-to-point),
+    width var(--duration-normal) var(--ease-point-to-point),
+    height var(--duration-normal) var(--ease-point-to-point),
+    background-color var(--duration-fast) linear;
+}
+.switch:checked {
+  border-color: var(--accent);
+  background-color: var(--accent);
+}
+.switch:checked::before {
+  left: 23px;
+  background-color: var(--text-on-accent);
+}
+
+/* Hover grows the knob; press stretches it toward the side it will move to. */
+.switch:hover:not(:disabled),
+label:hover > .switch:not(:disabled) {
+  background-color: var(--control-alt-fill-hover);
+}
+.switch:hover:not(:disabled)::before,
+label:hover > .switch:not(:disabled)::before {
+  left: 2px;
+  width: 14px;
+  height: 14px;
+}
+.switch:checked:hover:not(:disabled),
+label:hover > .switch:checked:not(:disabled) {
+  border-color: var(--accent-hover);
+  background-color: var(--accent-hover);
+}
+.switch:checked:hover:not(:disabled)::before,
+label:hover > .switch:checked:not(:disabled)::before {
+  left: 22px;
+}
+.switch:active:not(:disabled),
+label:active > .switch:not(:disabled) {
+  background-color: var(--control-alt-fill-pressed);
+}
+.switch:active:not(:disabled)::before,
+label:active > .switch:not(:disabled)::before {
+  left: 2px;
+  width: 17px;
+  height: 14px;
+}
+.switch:checked:active:not(:disabled),
+label:active > .switch:checked:not(:disabled) {
+  border-color: var(--accent-pressed);
+  background-color: var(--accent-pressed);
+}
+.switch:checked:active:not(:disabled)::before,
+label:active > .switch:checked:not(:disabled)::before {
+  left: 19px;
+}
+.switch:disabled {
+  border-color: var(--control-strong-stroke-disabled);
+  background-color: transparent;
+  cursor: default;
+}
+.switch:disabled::before {
+  background-color: var(--text-disabled);
+}
+.switch:checked:disabled {
+  border-color: transparent;
+  background-color: var(--accent-disabled);
+}
+.switch:checked:disabled::before {
+  background-color: var(--text-on-accent-disabled);
+}
+
+/* Combo box: a native select drawn as the Windows drop-down. Its open list stays native. */
+.combo {
+  appearance: none;
+  flex: none;
+  min-width: 140px;
+  height: var(--control-height);
+  margin: 0;
+  padding: 5px 32px 6px 11px;
+  font: var(--type-body);
+  color: var(--text-primary);
+  background: var(--icon-chevron-down) right 11px center / 12px 12px no-repeat, var(--control-fill);
+  border: 1px solid var(--control-stroke);
+  border-bottom-color: var(--control-stroke-elevated);
+  border-radius: var(--radius-control);
+  background-clip: padding-box;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) linear;
+}
+.combo:hover {
+  background-color: var(--control-fill-hover);
+}
+.combo:active {
+  background-color: var(--control-fill-pressed);
+  border-bottom-color: var(--control-stroke);
+}
+.combo:disabled {
+  background-color: var(--control-fill-disabled);
+  border-color: var(--control-stroke);
+  color: var(--text-disabled);
+  cursor: default;
+}
+.combo option {
+  background-color: var(--mica-base);
+  color: var(--text-primary);
+}
+
+/* High contrast: let the system colours through and keep the switch knob visible. */
+@media (forced-colors: active) {
+  .settings-card {
+    border-color: CanvasText;
+  }
+  .switch {
+    forced-color-adjust: none;
+    border-color: ButtonText;
+    background-color: ButtonFace;
+  }
+  .switch::before {
+    background-color: ButtonText;
+  }
+  .switch:checked {
+    border-color: Highlight;
+    background-color: Highlight;
+  }
+  .switch:checked::before {
+    background-color: HighlightText;
+  }
+  .switch:disabled {
+    border-color: GrayText;
+  }
+  .switch:disabled::before {
+    background-color: GrayText;
+  }
+  :focus-visible {
+    outline-color: Highlight;
+  }
+}

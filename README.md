@@ -76,6 +76,8 @@ src/
   popup/        toolbar popup
   options/      settings page
   shared/       tiers & quality selection, HLS playlist helpers, settings, message constants
+  styles/       design tokens (Windows 11 / Fluent), shared by ui.css and the quality menu
+  ui.css        popup and settings page components
   manifest.json Chromium manifest; version is filled in from package.json at build time
 tests/          unit tests (node:test)
 scripts/        build & packaging; targets.ts derives the Firefox manifest from the Chromium one

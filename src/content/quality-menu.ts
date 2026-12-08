@@ -1,4 +1,5 @@
 import type { QualityChoice } from "../shared/quality.ts";
+import DESIGN_TOKENS from "../styles/tokens.css";
 
 export interface QualityMenuView {
   /** Heights the video offers. */
@@ -18,20 +19,52 @@ const EDGE_OFFSET_PX = 10;
 /** Keep page handlers (play/pause on click, keyboard shortcuts) from seeing the menu's events. */
 const CONTAINED_EVENTS = ["click", "dblclick", "pointerdown", "pointerup", "mousedown", "mouseup", "keydown"] as const;
 
-const STYLE = `
-:host { position: absolute; z-index: 2147483647; transform: translateX(-100%); opacity: 0;
-  pointer-events: none; transition: opacity 0.2s; font: 600 12px/1.3 "Segoe UI", system-ui, sans-serif; white-space: nowrap; }
+/**
+ * Styles inside the shadow root. `all: initial` keeps inherited page styles (font, colour, letter
+ * spacing) out; the tokens come from the same file as the extension pages.
+ */
+const STYLE = `${DESIGN_TOKENS}
+:host { all: initial; position: absolute; z-index: 2147483647; display: block; transform: translateX(-100%);
+  opacity: 0; pointer-events: none; transition: opacity var(--duration-normal) var(--ease-decelerate);
+  font: var(--type-body); color: var(--text-primary); white-space: nowrap; -webkit-font-smoothing: antialiased; }
 :host(.visible) { opacity: 1; pointer-events: auto; }
-button { appearance: none; border: 0; margin: 0; font: inherit; color: #fff; cursor: pointer; }
-.toggle { display: block; margin-left: auto; padding: 6px 10px; border-radius: 999px; background: rgba(17, 24, 39, 0.82); }
-.toggle:hover, .toggle:focus-visible { background: rgba(17, 24, 39, 0.95); outline: 2px solid #3b82f6; outline-offset: 1px; }
-.list { margin-top: 6px; padding: 4px; min-width: 132px; border-radius: 10px; background: rgba(17, 24, 39, 0.95);
-  max-height: 260px; overflow-y: auto; }
+*, *::before { box-sizing: border-box; }
+button { appearance: none; margin: 0; font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 2px solid var(--focus-outer); outline-offset: 1px; box-shadow: 0 0 0 1px var(--focus-inner); }
+
+/* Acrylic surfaces: translucent and blurred so the video shows through, opaque where blur is missing. */
+.toggle, .list { background: var(--acrylic-fallback); border: 1px solid var(--surface-stroke); background-clip: padding-box; }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .toggle, .list { background: var(--acrylic-fill); -webkit-backdrop-filter: var(--acrylic-blur); backdrop-filter: var(--acrylic-blur); }
+}
+
+.toggle { display: block; margin-left: auto; min-height: var(--control-height); padding: 5px 11px 6px;
+  border-radius: var(--radius-control); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.14);
+  transition: color var(--duration-fast) linear; }
+.toggle:hover { background-image: linear-gradient(var(--subtle-fill-hover), var(--subtle-fill-hover)); }
+.toggle:active { background-image: linear-gradient(var(--subtle-fill-pressed), var(--subtle-fill-pressed)); color: var(--text-secondary); }
+
+.list { margin-top: var(--space-xs); padding: var(--space-xs) 0; min-width: 140px; max-height: 260px; overflow-y: auto;
+  border-radius: var(--radius-overlay); box-shadow: var(--shadow-flyout);
+  animation: flyout-in var(--duration-slow) var(--ease-decelerate); }
 .list[hidden] { display: none; }
-.item { display: flex; gap: 8px; width: 100%; padding: 6px 10px; border-radius: 6px; background: transparent; text-align: left; }
-.item:hover, .item:focus-visible { background: rgba(255, 255, 255, 0.12); outline: none; }
-.item::before { content: ""; width: 12px; }
-.item[aria-checked="true"]::before { content: "\\2713"; color: #3b82f6; }
+@keyframes flyout-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Radio menu items: a bullet marks the selected one, as in Windows 11 menus. */
+.item { display: flex; align-items: center; gap: var(--space-s); width: calc(100% - 2 * var(--space-xs));
+  margin: 0 var(--space-xs); min-height: 32px; padding: 5px 12px 6px var(--space-s); border: 0;
+  border-radius: var(--radius-control); background: transparent; text-align: left;
+  transition: background-color var(--duration-fast) linear; }
+.item:hover, .item:focus-visible { background-color: var(--subtle-fill-hover); }
+.item:focus-visible { outline-offset: -2px; box-shadow: inset 0 0 0 3px var(--focus-inner); }
+.item:active { background-color: var(--subtle-fill-pressed); color: var(--text-secondary); }
+.item::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; }
+.item[aria-checked="true"]::before { background: radial-gradient(circle, currentColor 0 3px, transparent 3.5px); }
+
+@media (forced-colors: active) {
+  .toggle, .list { border-color: CanvasText; }
+  .item:hover, .item:focus-visible { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}
 `;
 
 const heightLabel = (height: number) => `${height}p`;
@@ -41,7 +74,8 @@ const heightLabel = (height: number) => `${height}p`;
  * It lives in a closed shadow root, so page styles and scripts do not reach into it.
  */
 export function createQualityMenu(onSelect: (choice: QualityChoice) => void): QualityMenu {
-  const host = document.createElement("div");
+  // A custom tag, so page rules written for common elements (div { … }) do not reach the host.
+  const host = document.createElement("actual-units-quality");
   const root = host.attachShadow({ mode: "closed" });
   root.innerHTML = `<style>${STYLE}</style>
     <button class="toggle" type="button" aria-haspopup="menu" aria-expanded="false"></button>
