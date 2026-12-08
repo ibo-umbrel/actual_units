@@ -5,12 +5,20 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-08
+
 ### Added
 - Quality button on Patreon videos: pick any quality the video offers, or *Auto Choose*. The
   choice applies to the playing video at once, wins over automatic selection and the min/max
   limits, and lasts until *Auto Choose* is picked again or the page is reloaded.
+- Store listing assets in `docs/publication/` (logo, small and large promotional tiles, title and
+  description), rendered from their sources with `pnpm store-assets`.
 
 ### Changed
+- Windows 11 (Fluent) redesign of the popup, the settings page and the Patreon quality button:
+  shared design tokens in `src/styles/tokens.css`, toggle switches, Fluent buttons and drop-downs,
+  an Acrylic quality menu, light and dark themes that follow the system, visible keyboard focus,
+  high-contrast support and reduced motion.
 - Renamed to **Actual Units - True-to-Screen Video Quality** (was *Actual Units - Smart Video Resolution*).
 - The "Enabled" switch is now **Auto Choose** (on by default). Turning it off only stops automatic
   quality selection: YouTube players get their own *Auto* back, Patreon streams are no longer
