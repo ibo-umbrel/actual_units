@@ -15,6 +15,7 @@ All notable changes to this project are documented here. Format follows
   description), rendered from their sources with `pnpm store-assets`.
 
 ### Changed
+- Licensed under GPL-3.0 (was MIT). Versions up to and including 0.5.0 stay under MIT.
 - Windows 11 (Fluent) redesign of the popup, the settings page and the Patreon quality button:
   shared design tokens in `src/styles/tokens.css`, toggle switches, Fluent buttons and drop-downs,
   an Acrylic quality menu, light and dark themes that follow the system, visible keyboard focus,

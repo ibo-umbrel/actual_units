@@ -60,7 +60,7 @@ CONTROLS
 PRIVACY
 No account, no tracking, no data collection. Your settings are stored by your browser and nothing is sent anywhere.
 
-Open source (MIT): https://github.com/IBO-Umbrel/actual_units
+Open source (GPL-3.0): https://github.com/IBO-Umbrel/actual_units
 ```
 
 Fits the Edge minimum of 250 characters and stays well under every store's maximum. Section headings are

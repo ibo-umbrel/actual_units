@@ -70,4 +70,9 @@ If this saves you bandwidth, you can [support me](https://ibo-umbrel.github.io/s
 
 ## License
 
-[MIT](LICENSE)
+Copyright (C) 2026 IBO-Umbrel
+
+Licensed under the [GNU General Public License v3.0](LICENSE). You can use, change and share it,
+but anything you share that is based on it has to stay open source under the same license.
+
+Versions up to and including 0.5.0 were released under the MIT License.
