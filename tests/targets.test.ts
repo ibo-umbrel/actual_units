@@ -27,3 +27,10 @@ test("firefox manifest uses an event page, options_ui and a gecko id", () => {
   });
   assert.equal(typeof base.options_page, "string", "source manifest must not be mutated");
 });
+
+test("the description fits the stores' 132-character limit and matches package.json", () => {
+  const description = String(base.description);
+  const pkg = JSON.parse(readFileSync(resolve(import.meta.dirname, "../package.json"), "utf8")) as { description: string };
+  assert.ok(description.length <= 132, `description is ${description.length} characters (Edge and Chrome allow 132)`);
+  assert.equal(pkg.description, description);
+});

@@ -1,7 +1,7 @@
 {
   "name": "actual-units",
-  "version": "1.1.0",
-  "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube, Patreon and Crunchyroll.",
+  "version": "1.1.1",
+  "description": "Stops auto quality from dropping videos to low resolution: the best your screen can show on YouTube, Patreon and Crunchyroll.",
   "private": true,
   "type": "module",
   "scripts": {

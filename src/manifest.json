@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Actual Units - True-to-Screen Video Quality",
   "version": "0.0.0",
-  "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube, Patreon and Crunchyroll.",
+  "description": "Stops auto quality from dropping videos to low resolution: the best your screen can show on YouTube, Patreon and Crunchyroll.",
   "icons": {
     "16": "icons/icon16x16.png",
     "32": "icons/icon32x32.png",

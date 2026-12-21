@@ -33,7 +33,7 @@ This is the name in `src/manifest.json` (previously `Actual Units - Smart Video 
 
 ## Summary (132 characters max)
 
-Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube and Patreon.
+Stops auto quality from dropping videos to low resolution: the best your screen can show on YouTube, Patreon and Crunchyroll.
 
 ## Description
 

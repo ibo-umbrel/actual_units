@@ -5,6 +5,13 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-21
+
+### Fixed
+- The extension description was 143 characters, over the 132 that Microsoft Edge Add-ons and the
+  Chrome Web Store allow, so the 1.1.0 upload to Edge was rejected. It is now 125 characters, and a
+  test checks the limit.
+
 ## [1.1.0] - 2026-12-21
 
 ### Added
