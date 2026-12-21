@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { deflateSync } from "node:zlib";
 
-const SIZES = [16, 32, 48, 128] as const;
+const SIZES = [16, 32, 48, 64, 128] as const;
 const SUPERSAMPLE = 8;
 
 // Brand colors from src/ui.css (--accent and --accent-strong, light theme).
