@@ -5,6 +5,8 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-21
+
 ### Added
 - Crunchyroll support: the page-context `inpage/dash-filter.js` limits the video qualities in the
   player's DASH manifest to what the screen can show, and the quality button from Patreon is drawn
