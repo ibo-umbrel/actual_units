@@ -1,4 +1,4 @@
-import type { HlsTarget } from "./messages.ts";
+import type { StreamTarget } from "./messages.ts";
 import type { ExtensionSettings } from "./settings.ts";
 import { decideTier, type Decision, type QualityTier, type ScreenInfo } from "./tiers.ts";
 
@@ -18,6 +18,6 @@ export function autoDecision(
  * The HLS target for a choice. A manual choice locks that height and ignores the automatic cap,
  * so automatic selection never overrides it. autoCap is null when Auto Choose is off.
  */
-export function hlsTarget(choice: QualityChoice, autoCap: number | null): HlsTarget {
+export function streamTarget(choice: QualityChoice, autoCap: number | null): StreamTarget {
   return choice === "auto" ? { cap: autoCap, lock: null } : { cap: null, lock: choice };
 }

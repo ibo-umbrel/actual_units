@@ -7,7 +7,7 @@
  * the property back into an ordinary own property so hls.js behaves exactly as before.
  */
 import { levelCapIndex } from "../shared/hls.ts";
-import type { HlsTarget } from "../shared/messages.ts";
+import type { StreamTarget } from "../shared/messages.ts";
 
 interface HlsLevel {
   height?: number;
@@ -45,7 +45,7 @@ function isHlsInstance(value: object): value is HlsInstance {
 }
 
 /** Record every hls.js instance, and apply the current target to each video it loads. */
-export function startCapturingHlsInstances(currentTarget: () => HlsTarget, onCaptured: () => void): void {
+export function startCapturingHlsInstances(currentTarget: () => StreamTarget, onCaptured: () => void): void {
   Object.defineProperty(Object.prototype, CAPTURE_PROPERTY, {
     configurable: true,
     enumerable: false,
@@ -96,7 +96,7 @@ function switchNow(hls: HlsInstance, index: number): void {
 }
 
 /** `playing` is false when a new manifest was just parsed, so there is no buffer to replace. */
-function applyTarget(hls: HlsInstance, target: HlsTarget, playing: boolean): boolean {
+function applyTarget(hls: HlsInstance, target: StreamTarget, playing: boolean): boolean {
   const levels = hls.levels ?? [];
   if (levels.length === 0) return false; // manifest not parsed yet; the manifest-parsed listener covers it
 
@@ -127,7 +127,7 @@ function applyTarget(hls: HlsInstance, target: HlsTarget, playing: boolean): boo
 }
 
 /** Apply the target to running players. Returns how many it reached. */
-export function applyTargetToPlayers(target: HlsTarget): number {
+export function applyTargetToPlayers(target: StreamTarget): number {
   let reached = 0;
   for (const hls of liveInstances()) {
     try {

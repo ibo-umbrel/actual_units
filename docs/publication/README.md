@@ -5,6 +5,7 @@ Everything needed for the Chrome Web Store, Microsoft Edge Add-ons and addons.mo
 | File | Size | Use |
 | --- | --- | --- |
 | [logo-300x300.png](logo-300x300.png) | 300 × 300, transparent | Store logo (Edge Add-ons) |
+| [promo-mini-300x188.png](promo-mini-300x188.png) | 300 × 188 | Mini promotional tile |
 | [promo-small-440x280.png](promo-small-440x280.png) | 440 × 280 | Small promotional tile |
 | [promo-large-1400x560.png](promo-large-1400x560.png) | 1400 × 560 | Large promotional tile (marquee) |
 
@@ -49,7 +50,7 @@ SUPPORTED SITES
 • YouTube: sets the player's quality on watch pages and on embedded videos
 • Patreon: limits the stream to what your screen can show, and adds a quality button to the video so you can pick any quality yourself
 • Other sites: shows the recommended quality in the popup (these players offer no way to set quality)
-• Crunchyroll is next
+• Crunchyroll: limits the stream to what your screen can show, with the same quality button
 
 CONTROLS
 • Auto Choose: turn automatic quality on or off from the popup or Settings

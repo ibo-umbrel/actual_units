@@ -6,6 +6,7 @@ export interface ExtensionSettings {
   autoChoose: boolean;
   youtubeEnabled: boolean;
   patreonEnabled: boolean;
+  crunchyrollEnabled: boolean;
   universalEnabled: boolean;
   minResolution: QualityTier;
   maxResolution: QualityTier;
@@ -18,13 +19,14 @@ export const DEFAULT_SETTINGS: Readonly<ExtensionSettings> = {
   autoChoose: true,
   youtubeEnabled: true,
   patreonEnabled: true,
+  crunchyrollEnabled: true,
   universalEnabled: true,
   minResolution: 240,
   maxResolution: 2160,
   debug: false,
 };
 
-type BooleanSetting = "autoChoose" | "youtubeEnabled" | "patreonEnabled" | "universalEnabled" | "debug";
+type BooleanSetting = "autoChoose" | "youtubeEnabled" | "patreonEnabled" | "crunchyrollEnabled" | "universalEnabled" | "debug";
 
 /** Merge stored data with defaults, dropping invalid values. */
 export function normalizeSettings(raw: unknown): ExtensionSettings {
@@ -47,6 +49,7 @@ export function normalizeSettings(raw: unknown): ExtensionSettings {
     autoChoose: bool("autoChoose", "enabled"), // stored as "enabled" before 0.6.0
     youtubeEnabled: bool("youtubeEnabled"),
     patreonEnabled: bool("patreonEnabled"),
+    crunchyrollEnabled: bool("crunchyrollEnabled"),
     universalEnabled: bool("universalEnabled"),
     debug: bool("debug"),
     minResolution,

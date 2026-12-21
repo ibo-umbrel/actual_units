@@ -24,6 +24,10 @@ function describe(status: PageStatus | undefined): string {
       if (status.selection === "manual") return `Patreon: set to ${status.appliedTier}p in the player's quality menu (${fits}).`;
       if (status.selection === "off") return `Patreon: ${AUTO_OFF}. Use the quality button on the video to pick one.`;
       return `Patreon: streams capped at ${status.appliedTier}p (${fits}).`;
+    case "crunchyroll":
+      if (status.selection === "manual") return `Crunchyroll: set to ${status.appliedTier}p with the quality button (${fits}).`;
+      if (status.selection === "off") return `Crunchyroll: ${AUTO_OFF}. Use the quality button on the video to pick one.`;
+      return `Crunchyroll: streams capped at ${status.appliedTier}p (${fits}).`;
     case "html":
       return `Video detected${status.sourceHeight ? ` (${status.sourceHeight}p source)` : ""}. Sensible target: ${status.displayTier}p — this site has no quality API to control.`;
     default:

@@ -11,6 +11,7 @@ const source = resolve(publication, "source");
 
 const ASSETS = [
   { source: "logo.svg", output: "logo-300x300.png", width: 300, height: 300, transparent: true },
+  { source: "promo-mini.html", output: "promo-mini-300x188.png", width: 300, height: 188, transparent: false },
   { source: "promo-small.html", output: "promo-small-440x280.png", width: 440, height: 280, transparent: false },
   { source: "promo-large.html", output: "promo-large-1400x560.png", width: 1400, height: 560, transparent: false },
 ] as const;

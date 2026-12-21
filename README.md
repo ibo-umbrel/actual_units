@@ -18,7 +18,7 @@ streams wasted on a 1080p one.
 | --- | --- |
 | **YouTube** | Sets the player's quality to the best your screen can show and keeps it there. Works on watch pages and on YouTube videos embedded in other sites. |
 | **Patreon** | Patreon's player has no quality menu, so the extension limits its stream to the qualities your screen can show, and adds a quality button to the video for picking any quality the video offers (or going back to *Auto Choose*). |
-| **Crunchyroll** | On the way. |
+| **Crunchyroll** | Limits the stream to the qualities your screen can show and adds the same quality button to the video. The limit applies as each episode loads; picking a quality while an episode plays reloads the page to apply it. |
 | **Other sites** | The extension detects the video and shows the sensible target in the popup, but generic HTML5 players have no quality control the extension can use. |
 
 ## How it decides
@@ -30,7 +30,10 @@ streams wasted on a 1080p one.
 4. **Availability** — the best quality the player offers at or below the target.
 
 This is **Auto Choose**, on by default. Turn it off in the popup or Settings to leave quality to
-the player; everything else keeps working, including Patreon's quality button.
+the player; everything else keeps working, including the quality button on Patreon and Crunchyroll.
+
+A quality picked with the quality button is remembered for that site in this browser, so later
+videos and reloads start with it until you pick *Auto Choose* again.
 
 It re-checks on navigation, resize, fullscreen, monitor changes and new videos, and only touches
 the player when the quality actually needs to change.
@@ -39,7 +42,7 @@ the player when the quality actually needs to change.
 
 - **Auto Choose** on or off from the popup or Settings.
 - **Apply now** in the popup re-checks the current tab right away.
-- Per-site switches for YouTube, Patreon and other sites.
+- Per-site switches for YouTube, Patreon, Crunchyroll and other sites.
 - Minimum and maximum resolution, from 144p to 4320p (8K).
 - Settings sync across your devices through your browser.
 - Light and dark themes that follow your system.

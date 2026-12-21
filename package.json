@@ -1,7 +1,7 @@
 {
   "name": "actual-units",
   "version": "1.0.1",
-  "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube and Patreon. Crunchyroll is next.",
+  "description": "Stops auto quality from dropping your videos to low resolution. Sets the best quality your screen can show on YouTube, Patreon and Crunchyroll.",
   "private": true,
   "type": "module",
   "scripts": {
@@ -24,6 +24,7 @@
     "firefox-addon",
     "youtube",
     "patreon",
+    "crunchyroll",
     "video-quality",
     "resolution"
   ],

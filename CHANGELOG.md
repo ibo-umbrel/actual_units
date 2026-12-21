@@ -5,6 +5,19 @@ All notable changes to this project are documented here. Format follows
 
 ## [Unreleased]
 
+### Added
+- Crunchyroll support: the page-context `inpage/dash-filter.js` limits the video qualities in the
+  player's DASH manifest to what the screen can show, and the quality button from Patreon is drawn
+  over Crunchyroll videos. A new limit applies from the next episode; a quality picked while an
+  episode plays reloads the tab to apply it. New *Control Crunchyroll quality* switch in Settings.
+
+### Changed
+- The quality picked with the quality button (Patreon and Crunchyroll) is remembered per site in
+  this browser (`storage.local`, not synced), so later videos and reloads start with it. It used to
+  last only until the page was reloaded.
+- Patreon and Crunchyroll share one stream-player feature (`src/content/players/stream-player.ts`)
+  and the fetch/XHR wrapping in `src/inpage/response-rewriter.ts`.
+
 ## [1.0.1] - 2026-12-08
 
 ### Added

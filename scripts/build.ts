@@ -53,6 +53,7 @@ function buildOptions(target: BrowserTarget, dist: string): esbuild.BuildOptions
     { entryPoints: { content: "src/content/index.ts" }, format: "iife", loader: { ".css": "text" } },
     { entryPoints: { "inpage/youtube-bridge": "src/inpage/youtube-bridge.ts" }, format: "iife" },
     { entryPoints: { "inpage/hls-filter": "src/inpage/hls-filter.ts" }, format: "iife" },
+    { entryPoints: { "inpage/dash-filter": "src/inpage/dash-filter.ts" }, format: "iife" },
     { entryPoints: { "popup/popup": "src/popup/index.ts" }, format: "iife" },
     { entryPoints: { "options/options": "src/options/index.ts" }, format: "iife" },
     // Shared page styles, with styles/tokens.css bundled in through @import.
